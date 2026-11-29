@@ -1,6 +1,6 @@
 {
   "name": "alternate-classes-55e",
-  "version": "1.0.0",
+  "version": "1.5.4",
   "description": "",
   "homepage": "https://github.com/Ramleton/alternate-classes-55e#readme",
   "bugs": {
@@ -13,7 +13,7 @@
   "license": "MIT",
   "author": "Ramleton",
   "type": "module",
-  "main": "eslint.config.mjs",
+  "main": "script.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
