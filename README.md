@@ -46,33 +46,6 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 - **Times Up** — v13.1.9 or later (required for automation)
 - **Active Token Effects** — v1.1.1 or later (required for automation)
 
-## Technology Stack
-
-- **Language** — TypeScript with strict mode enabled
-- **Build Tool** — Vite 8.0.16^ for optimized bundling
-- **Package Manager** — pnpm with lockfile for reproducible builds
-- **Linting** — ESLint with custom async safety rules
-- **Type Definitions** — Ambient module declarations for FoundryVTT and third-party modules
-
-## Project Structure
-
-```
-src/
-├── scripts/          # CPR macro implementations
-│   ├── automation/   # Generic helper utils for automation
-│   ├── classes/      # Class and Subclass feature macros
-│   ├── exploits/     # Devious, Martial, and Savage Exploit macros
-│   └── martialArts/  # Helper utils for Martial Arts macro automation
-├── styles/           # CSS files, primarily for styling prompts used in macros
-├── templates/        # Handlebar files, templates for generic prompts in macros
-├── types/            # TypeScript type definitions
-└── index.ts          # Entry point
-packs/                # FoundryVTT compendiums (JSON)
-lang/                 # Localization files
-assets/               # Icons, artwork, HTML, and CSS
-module.json           # Module initialization and hooks
-```
-
 ## Changelog
 
 ### Version 1.5.4 (September 12, 2026)
