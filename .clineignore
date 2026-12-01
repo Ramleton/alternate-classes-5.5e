@@ -1,0 +1,11 @@
+.vscode
+assets
+chunks
+packs
+dist
+node_modules
+package.json
+LICENSE
+README.node_modules
+pnpm-lock.json
+pnpm-workspace.yaml

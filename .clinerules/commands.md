@@ -1,23 +1,14 @@
 # Terminal Command Rules
 
-## Approved Read-Only & Verification Commands (ACT Mode)
+## Shell & Path Conventions (Git Bash on Windows)
 
-You are permitted to execute the following non-destructive commands automatically when in ACT mode (note: terminal execution is disabled in PLAN mode):
-
-- `git status`
-- `git diff` / `git diff --staged` (with or without file paths)
-- `git log --oneline -n 20` (always pass `-n` and `--oneline` to avoid interactive pagers)
-- `git branch -a`
-- `dir` / `ls` / `Get-ChildItem`
-- `node -v` / `pnpm -v` / `git --version`
-- `npx tsc --noEmit` (type-checking only)
-- `pnpm eslint .` (lint check only; do not pass `--fix` without asking)
-- `pnpm vitest run` (single-run test suite; never run `vitest` in watch mode)
+- **Use forward slashes (`/`) only:** Always write file and folder paths using forward slashes (`/`) in commands and tool arguments. Never use unescaped backslashes (`\`) as path separators, as Bash treats `\` as an escape character.
+- **Prefer built-in file tools over shell directory listings:** Use Cline's built-in file listing/search tools to inspect folders and files rather than running `ls` or `dir` in the shell.
 
 ## Commands Requiring Explicit User Approval
 
-Always pause and ask before running any command that installs dependencies, alters Git history, or deletes files, including:
+Always pause and ask before running any command that modifies dependencies, changes Git history, writes/deletes files outside normal build/test checks, or alters workspace state, including:
 
 - `pnpm install`, `pnpm add`, `pnpm update`
-- `git commit`, `git push`, `git reset`, `git checkout`
+- `git commit`, `git pull`, `git push`, `git reset`, `git checkout`, `git clean`
 - `rm`, `del`, `Remove-Item`

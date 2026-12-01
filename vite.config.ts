@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
       tsconfigPaths: true,
     },
     build: {
-      outDir: foundryPath,
+      outDir: foundryPath || 'dist',
       emptyOutDir: false,
       rollupOptions: {
         input: {
