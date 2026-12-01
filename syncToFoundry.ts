@@ -18,6 +18,20 @@ export const syncToFoundry = (
     if (rebuilding) return;
     rebuilding = true;
     try {
+      const outDirAbs = path.resolve(foundryPath || 'dist');
+
+      // Wipe only generated chunk output; never touch templates/styles/packs
+      await fsp.rm(path.join(outDirAbs, 'chunks'), {
+        recursive: true,
+        force: true,
+      });
+      const assetsDir = path.join(outDirAbs, 'assets');
+      if (fs.existsSync(assetsDir)) {
+        for (const f of await fsp.readdir(assetsDir)) {
+          if (f.endsWith('.js'))
+            await fsp.rm(path.join(assetsDir, f), { force: true });
+        }
+      }
       console.log('[foundry-sync] Script change detected, rebuilding...');
       await build({ ...viteConfig, logLevel: 'silent' });
 
