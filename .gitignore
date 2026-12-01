@@ -1,5 +1,8 @@
 node_modules
 dist
 subrepos/*
+chunks/
 types/*
 src/test
+
+.env.local
