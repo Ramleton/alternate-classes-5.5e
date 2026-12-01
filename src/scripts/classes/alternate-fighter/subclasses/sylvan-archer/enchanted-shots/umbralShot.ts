@@ -1,4 +1,4 @@
-import { HandleEnchantedShot } from '../handle.js';
+import { HandleEnchantedShot } from '../handlers.js';
 import { createEnchantedShotTargetEffectData } from './targetEffectDataFactory.js';
 
 const handleUmbralShot: HandleEnchantedShot = async ({

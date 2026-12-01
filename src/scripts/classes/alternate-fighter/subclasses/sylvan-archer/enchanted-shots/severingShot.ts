@@ -1,17 +1,19 @@
-import { HandleEnchantedShot } from '../handle.js';
+import { HandleEnchantedShot } from '../handlers.js';
 
 const handleSeveringShot: HandleEnchantedShot = async ({
   item,
   saveWorkflow,
 }) => {
-  const { utils: { effectUtils } } = chrisPremades;
+  const {
+    utils: { effectUtils },
+  } = chrisPremades;
   const targetEffectData = {
     name: `${item.name}: Cannot cast spells`,
     icon: item.img,
     origin: item.uuid,
     duration: { seconds: 60 },
     flags: {
-      'dae': {
+      dae: {
         stackable: 'noneName',
       },
       'chris-premades': {
@@ -25,13 +27,15 @@ const handleSeveringShot: HandleEnchantedShot = async ({
         },
       },
     },
-    changes: [{
-      key: 'flags.midi-qol.OverTime',
-      mode: 0,
-      value: `turn=end,allowIncapacitated=true,saveAbility=con,\
+    changes: [
+      {
+        key: 'flags.midi-qol.OverTime',
+        mode: 0,
+        value: `turn=end,allowIncapacitated=true,saveAbility=con,\
         saveDC=${saveWorkflow.saveDC},saveDamage=nodamage,saveRemove=true,\
         saveMagic=true,rollMode=publicroll,`,
-    }],
+      },
+    ],
   };
   for (const target of saveWorkflow.failedSaves) {
     if (!target.actor) continue;

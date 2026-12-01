@@ -3,7 +3,7 @@ import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 import { getAlternateMartialExploitDie } from 'exploits/utils.js';
 import { spendExploitUses } from 'exploits/utils/exploitUtils.js';
 import { SaveActivity } from 'fvtt-types/Activity.js';
-import handleEnchantedShot from './handle.js';
+import handleEnchantedShot from './handlers.js';
 
 export const getTokensInCircularTemplate = async (
   item: Item<'feat'>,
