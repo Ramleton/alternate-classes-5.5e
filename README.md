@@ -30,7 +30,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 1. In FoundryVTT, go to **Add-on Modules** → **Install Module**
 2. Paste the module manifest URL:
    ```
-   https://github.com/Ramleton/alternate-classes-5.5e/releases/download/1.5.3/module.json
+   https://github.com/Ramleton/alternate-classes-5.5e/releases/download/1.5.4/module.json
    ```
 3. Click **Install** and activate in your world
 
@@ -46,40 +46,19 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 - **Times Up** — v13.1.9 or later (required for automation)
 - **Active Token Effects** — v1.1.1 or later (required for automation)
 
-## Technology Stack
-
-- **Language** — TypeScript with strict mode enabled
-- **Build Tool** — Vite 8.0.16^ for optimized bundling
-- **Package Manager** — pnpm with lockfile for reproducible builds
-- **Linting** — ESLint with custom async safety rules
-- **Type Definitions** — Ambient module declarations for FoundryVTT and third-party modules
-
-## Project Structure
-
-```
-src/
-├── scripts/          # CPR macro implementations
-│   ├── automation/   # Generic helper utils for automation
-│   ├── classes/      # Class and Subclass feature macros
-│   ├── exploits/     # Devious, Martial, and Savage Exploit macros
-│   └── martialArts/  # Helper utils for Martial Arts macro automation
-├── styles/           # CSS files, primarily for styling prompts used in macros
-├── templates/        # Handlebar files, templates for generic prompts in macros
-├── types/            # TypeScript type definitions
-└── index.ts          # Entry point
-packs/                # FoundryVTT compendiums (JSON)
-lang/                 # Localization files
-assets/               # Icons, artwork, HTML, and CSS
-module.json           # Module initialization and hooks
-```
-
 ## Changelog
+
+### Version 1.5.4 (September 12, 2026)
+*   **Alternate Monk:** Fully implemented and automated the Alternate Monk class.
+   *   Includes comprehensive automation for base class features.
+   *   Added full automation for all subclass features.
+   *   Integrated Mystic Techniques with CPR, AC5E, and MidiQoL.
 
 ### Version 1.5.3 (July 16, 2026)
 *   **Alternate Barbarian:** Fully implemented and automated the Alternate Barbarian class.
     *   Includes comprehensive automation for base class features.
     *   Added full automation for all subclass features.
-    *   Integrated Savage Exploit mechanics with automated workflows.
+    *   Integrated Savage Exploit mechanics with CPR, AC5E, and MidiQoL.
 
 ### Version 1.5.2 (July 2026)
 
@@ -112,5 +91,5 @@ This module is heavily inspired by the exceptional work of **Laserllama**. Their
 
 ---
 
-**Current Module Version:** 1.5.3  
-**Latest Release Date:** July 16, 2026
+**Current Module Version:** 1.5.4  
+**Latest Release Date:** September 12, 2026
