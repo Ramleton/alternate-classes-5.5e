@@ -12,49 +12,48 @@ export const syncToFoundry = (
     { src: 'src/styles', dest: 'assets/styles', ext: '.css' },
   ];
 
+  let devMode = 'development';
   let rebuilding = false;
+  let rebuildPending = false;
 
   const rebuildScripts = async () => {
-    if (rebuilding) return;
+    if (rebuilding) {
+      rebuildPending = true;
+      return;
+    }
     rebuilding = true;
     try {
-      const outDirAbs = path.resolve(foundryPath || 'dist');
+      do {
+        rebuildPending = false;
+        console.log('[foundry-sync] Script change detected, rebuilding...');
+        console.log(
+          `[foundry-sync] mode=${devMode}, FOUNDRY_MODULE_PATH=${foundryPath ?? '(unset)'}`,
+        );
 
-      // Wipe only generated chunk output; never touch templates/styles/packs
-      await fsp.rm(path.join(outDirAbs, 'chunks'), {
-        recursive: true,
-        force: true,
-      });
-      const assetsDir = path.join(outDirAbs, 'assets');
-      if (fs.existsSync(assetsDir)) {
-        for (const f of await fsp.readdir(assetsDir)) {
-          if (f.endsWith('.js'))
-            await fsp.rm(path.join(assetsDir, f), { force: true });
+        // Build with the dev server's mode so the env (and outDir) match
+        try {
+          await build({ ...viteConfig, mode: devMode, logLevel: 'warn' });
+        } catch (err) {
+          console.error('[foundry-sync] Build failed:', err);
+          continue; // leave existing output in place
         }
-      }
-      console.log('[foundry-sync] Script change detected, rebuilding...');
-      await build({ ...viteConfig, logLevel: 'silent' });
 
-      // Copy script.js
-      const scriptSrc = path.join('dist', 'script.js');
-      if (foundryPath && fs.existsSync(scriptSrc)) {
-        await fsp.copyFile(scriptSrc, path.join(foundryPath, 'script.js'));
-        console.log('[foundry-sync] script.js rebuilt and synced.');
-      }
+        const outDir = path.resolve(foundryPath || 'dist');
+        const foundryDir = foundryPath ? path.resolve(foundryPath) : null;
 
-      // Copy any rebuilt hook files
-      if (foundryPath && fs.existsSync(path.join('dist', 'hooks'))) {
-        const hookFiles = await fsp.readdir(path.join('dist', 'hooks'));
-        for (const file of hookFiles) {
-          if (!file.endsWith('.js')) continue;
-          await fsp.copyFile(
-            path.join('dist', 'hooks', file),
-            path.join(foundryPath, 'hooks', file),
-          );
+        // If the build went to dist, copy everything it produced
+        if (foundryDir && outDir !== foundryDir) {
+          for (const entry of ['script.js', 'hooks', 'assets']) {
+            const from = path.join(outDir, entry);
+            if (!fs.existsSync(from)) continue;
+            await fsp.cp(from, path.join(foundryDir, entry), {
+              recursive: true,
+            });
+          }
         }
-      }
 
-      await syncModuleJson();
+        await syncModuleJson();
+      } while (rebuildPending);
     } finally {
       rebuilding = false;
     }
@@ -126,6 +125,9 @@ export const syncToFoundry = (
 
   return {
     name: 'foundry-sync',
+    configResolved(config: { mode: string }) {
+      devMode = config.mode;
+    },
     configureServer(server: ViteDevServer) {
       server.watcher.add(path.resolve('module.json'));
       server.watcher.add(path.resolve('src/scripts'));
