@@ -29,3 +29,11 @@ Hooks.on(
     );
   },
 );
+
+Hooks.once('ready', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (globalThis as any).acDebug = {
+    getAlternateMartialExploitDice,
+    getAlternateMartialExploitDie,
+  };
+});

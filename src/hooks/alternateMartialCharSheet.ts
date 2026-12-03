@@ -4,6 +4,8 @@ import {
 } from 'exploits/config/exploitConfig.js';
 import {
   calcAlternateMartialMulticlassLevel,
+  getAlternateMartialExploitDice,
+  getAlternateMartialExploitDie,
   getExploitDegree,
   isAlternateMartialExploit,
 } from 'exploits/utils.js';
@@ -22,6 +24,33 @@ interface ExploitTabAlternateMartialClass {
   subclassImg?: string;
 }
 
+const MODULE_ID = 'alternate-classes-55e';
+
+async function toggleExploitPip(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  this: any,
+  _event: Event,
+  target: HTMLElement,
+) {
+  const actor = this.actor as Actor5e;
+  if (!actor?.isOwner) return;
+  const index = Number(target.dataset.index);
+  const max = getAlternateMartialExploitDice(actor);
+  const spent = actor.flags[MODULE_ID]?.exploitData?.spent ?? 0;
+  const available = max - spent;
+  // Filled pip: spend it and everything right of it. Spent pip: restore through it.
+  const newAvailable = index < available ? index : index + 1;
+  const {
+    utils: { genericUtils },
+  } = chrisPremades;
+  await genericUtils.setFlag(
+    actor,
+    MODULE_ID,
+    'exploitData.spent',
+    max - newAvailable,
+  );
+}
+
 Hooks.once('init', () => {
   const SheetClass = dnd5e.applications.actor.CharacterActorSheet;
 
@@ -37,6 +66,9 @@ Hooks.once('init', () => {
     templates: ['systems/dnd5e/templates/inventory/inventory.hbs'],
     scrollable: [''],
   };
+
+  SheetClass.DEFAULT_OPTIONS.actions ??= {};
+  SheetClass.DEFAULT_OPTIONS.actions.toggleExploitPip = toggleExploitPip;
 
   console.log(
     '[Alternate Classes 5.5e]: Added Alternate Martial Exploits Tab to Character Sheets',
@@ -181,16 +213,29 @@ Hooks.on('dnd5e.prepareSheetContext' as any, (sheet, partId, context) => {
     ],
     grouping: [],
   };
-
-  const exploitData = sheet.actor.flags['alternate-classes-55e']?.exploitData;
-
   context.label = 'Exploits';
 
+  const exploitData = sheet.actor.flags['alternate-classes-55e']?.exploitData;
+  const maxDice = getAlternateMartialExploitDice(sheet.actor);
+
+  const available = Math.max(0, maxDice - (exploitData?.spent ?? 0));
+
   context.exploitDice = {
-    value: (exploitData?.dice ?? 0) - (exploitData?.spent ?? 0),
-    max: exploitData?.dice ?? 0,
-    die: exploitData?.die ?? null,
+    value: available,
+    max: maxDice,
+    die: getAlternateMartialExploitDie(sheet.actor),
+    canEdit: sheet.actor.isOwner,
+    pips: Array.from({ length: maxDice }, (_, index) => ({
+      index,
+      available: index < available,
+      label:
+        index < available
+          ? `${numberToOrdering(index + 1)} Exploit Die`
+          : 'Expended Exploit Die',
+    })),
   };
+
+  context.exploitCount = exploitItems.length;
 
   const activeClasses: ExploitTabAlternateMartialClass[] = Object.keys(
     sheet.actor.classes,
