@@ -13,7 +13,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 | Class         | Automation Status |
 | :------------ | :---------------: |
 | **Barbarian** |  ✅ Implemented   |
-| **Bard**      |    ❌ Upcoming    |
+| **Bard**      |  ✅ Implemented   |
 | **Cleric**    |    ❌ Upcoming    |
 | **Druid**     |    ❌ Upcoming    |
 | **Fighter**   |  ✅ Implemented   |
@@ -30,7 +30,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 1. In FoundryVTT, go to **Add-on Modules** → **Install Module**
 2. Paste the module manifest URL:
    ```
-   https://github.com/Ramleton/alternate-classes-5.5e/releases/download/1.5.5/module.json
+   https://github.com/Ramleton/alternate-classes-5.5e/releases/download/1.5.6/module.json
    ```
 3. Click **Install** and activate in your world
 
@@ -47,6 +47,10 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 - **Active Token Effects** — v1.1.1 or later (required for automation)
 
 ## Changelog
+
+### Version 1.5.6 (December 3, 2026)
+*   **Alternate Bard:** Fully implemented and automated the Alternate Bard class, including core class features and subclasses.
+*   **Performance & Fixes:** Addressed minor bugs across existing exploit workflows and improved overall system stability with the latest midi-qol updates.
 
 ### Version 1.5.5 (December 2, 2026)
 *   **Alternate Warlock:** Fully implemented and automated the Alternate Warlock class, including core class features and subclasses.
@@ -96,5 +100,5 @@ This module is heavily inspired by the exceptional work of **Laserllama**. Their
 
 ---
 
-**Current Module Version:** 1.5.5  
-**Latest Release Date:** December 2, 2026
+**Current Module Version:** 1.5.6  
+**Latest Release Date:** December 3, 2026
