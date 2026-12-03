@@ -40,9 +40,15 @@ async function toggleExploitPip(
   const available = max - spent;
   // Filled pip: spend it and everything right of it. Spent pip: restore through it.
   const newAvailable = index < available ? index : index + 1;
-  await actor.update({
-    [`flags.${MODULE_ID}.exploitData.spent`]: max - newAvailable,
-  });
+  const {
+    utils: { genericUtils },
+  } = chrisPremades;
+  await genericUtils.setFlag(
+    actor,
+    MODULE_ID,
+    'exploitData.spent',
+    max - newAvailable,
+  );
 }
 
 Hooks.once('init', () => {
@@ -222,8 +228,14 @@ Hooks.on('dnd5e.prepareSheetContext' as any, (sheet, partId, context) => {
     pips: Array.from({ length: maxDice }, (_, index) => ({
       index,
       available: index < available,
+      label:
+        index < available
+          ? `${numberToOrdering(index + 1)} Exploit Die`
+          : 'Expended Exploit Die',
     })),
   };
+
+  context.exploitCount = exploitItems.length;
 
   const activeClasses: ExploitTabAlternateMartialClass[] = Object.keys(
     sheet.actor.classes,
