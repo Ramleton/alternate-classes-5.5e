@@ -4,6 +4,8 @@ import {
 } from 'exploits/config/exploitConfig.js';
 import {
   calcAlternateMartialMulticlassLevel,
+  getAlternateMartialExploitDice,
+  getAlternateMartialExploitDie,
   getExploitDegree,
   isAlternateMartialExploit,
 } from 'exploits/utils.js';
@@ -181,10 +183,16 @@ Hooks.on('dnd5e.prepareSheetContext' as any, (sheet, partId, context) => {
     ],
     grouping: [],
   };
+  context.label = 'Exploits';
 
   const exploitData = sheet.actor.flags['alternate-classes-55e']?.exploitData;
+  const maxDice = getAlternateMartialExploitDice(sheet.actor);
 
-  context.label = 'Exploits';
+  context.exploitDice = {
+    value: maxDice - (exploitData?.spent ?? 0),
+    max: maxDice,
+    die: getAlternateMartialExploitDie(sheet.actor),
+  };
 
   context.exploitDice = {
     value: (exploitData?.dice ?? 0) - (exploitData?.spent ?? 0),
