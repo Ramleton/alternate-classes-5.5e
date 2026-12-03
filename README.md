@@ -13,7 +13,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 | Class         | Automation Status |
 | :------------ | :---------------: |
 | **Barbarian** |  ✅ Implemented   |
-| **Bard**      |  ✅ Implemented   |
+| **Bard**      |    ❌ Upcoming    |
 | **Cleric**    |    ❌ Upcoming    |
 | **Druid**     |    ❌ Upcoming    |
 | **Fighter**   |  ✅ Implemented   |
@@ -49,7 +49,6 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 ## Changelog
 
 ### Version 1.5.6 (December 3, 2026)
-*   **Alternate Bard:** Fully implemented and automated the Alternate Bard class, including core class features and subclasses.
 *   **Performance & Fixes:** Addressed minor bugs across existing exploit workflows and improved overall system stability with the latest midi-qol updates.
 
 ### Version 1.5.5 (December 2, 2026)
