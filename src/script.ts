@@ -8,6 +8,7 @@ Hooks.once('init', () => {
   CONFIG.DND5E.featureTypes.class.subtypes.martialExploit = 'Martial Exploit';
   CONFIG.DND5E.featureTypes.class.subtypes.mysticTechnique = 'Mystic Technique';
   CONFIG.DND5E.featureTypes.class.subtypes.enchantedShot = 'Enchanted Shot';
+  CONFIG.DND5E.featureTypes.class.subtypes.chordOfPower = 'Chord of Power';
   console.log('Alternate Classes 5e | Initialized class feature types');
 
   CONFIG.DND5E.abilityActivationTypes.onHit = {
