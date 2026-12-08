@@ -27,7 +27,7 @@ const handleTurnStart: MacroFunction = async ({ trigger: { entity } }) => {
         userId,
       },
     );
-    if (!selection) return spendBardicInspiration(originItem.actor!, 1);
+    if (selection) return await spendBardicInspiration(originItem.actor!, 1);
   }
   await originItem.actor!.endConcentration();
 };
@@ -66,8 +66,7 @@ const handleTurnStartNear: MacroFunction = async ({
   };
   await effectUtils.createEffect((target as Token).actor!, effectData, {
     concentrationItem: originItem,
-    identifier: 'irritatingTuneTargetEffect',
-    parentEntity: effect,
+    identifier: 'ac55eIrritatingTuneTargetEffect',
   });
 };
 
