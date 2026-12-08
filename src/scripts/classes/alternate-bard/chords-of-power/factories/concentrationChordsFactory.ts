@@ -1,4 +1,4 @@
-import { MidiMacroFunction } from 'chris-premades/macro.js';
+import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 
 const generateConcentrationChordOfPower = (name: string) => {
   const formattedName = name.replaceAll(' ', '');
@@ -43,7 +43,7 @@ const generateConcentrationChordOfPower = (name: string) => {
         },
       ],
     },
-  };
+  } as CPRMacro;
 };
 
 export default generateConcentrationChordOfPower;

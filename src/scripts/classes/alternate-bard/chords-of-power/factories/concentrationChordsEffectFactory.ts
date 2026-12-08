@@ -48,7 +48,7 @@ const generateConcentrationChordOfPowerEffect = ({
     await originItem.actor!.endConcentration();
   };
 
-  const macro: CPRMacro = {
+  return {
     identifier: `ac55e${formattedName}Effect`,
     name: `${name}: Source`,
     source: 'Alternate Classes 5.5e',
@@ -68,9 +68,7 @@ const generateConcentrationChordOfPowerEffect = ({
         disposition: targetDisposition,
       },
     ],
-  };
-
-  return macro;
+  } as CPRMacro;
 };
 
 export default generateConcentrationChordOfPowerEffect;
