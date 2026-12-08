@@ -1,36 +1,6 @@
 import { getActivityData, runActivity } from 'automation/utils.js';
-import CPRMacro, {
-  MacroFunction,
-  MidiActiveEffect,
-} from 'chris-premades/macro.js';
-import {
-  getRemainingBardicInspiration,
-  spendBardicInspiration,
-} from '../class-features/utils.js';
-
-const handleTurnStart: MacroFunction = async ({ trigger: { entity } }) => {
-  const {
-    utils: { dialogUtils, effectUtils, itemUtils, socketUtils },
-  } = chrisPremades;
-  const effect = entity as MidiActiveEffect;
-  const originItem = (await effectUtils.getOriginItem(effect)) as Item<'feat'>;
-  const bardicVirtuoso = itemUtils.getItemByIdentifier(
-    originItem.actor!,
-    'ac55eBardicVirtuoso',
-  );
-  if (bardicVirtuoso && getRemainingBardicInspiration(originItem.actor!)) {
-    const userId = socketUtils.firstOwner(originItem.actor, true);
-    const selection = await dialogUtils.confirm(
-      'Irritating Tune',
-      'Use a Bardic Inspiration to make Irritating Tune last until the start of your next turn?',
-      {
-        userId,
-      },
-    );
-    if (selection) return await spendBardicInspiration(originItem.actor!, 1);
-  }
-  await originItem.actor!.endConcentration();
-};
+import { MacroFunction } from 'chris-premades/macro.js';
+import generateConcentrationChordOfPowerEffect from './factories/concentrationChordsEffectFactory.js';
 
 const handleTurnStartNear: MacroFunction = async ({
   trigger: { target, entity: effect },
@@ -70,26 +40,8 @@ const handleTurnStartNear: MacroFunction = async ({
   });
 };
 
-const macro: CPRMacro = {
-  identifier: 'ac55eIrritatingTuneEffect',
-  name: 'Irritating Tune: Effect',
-  source: 'Alternate Classes 5.5e',
-  version: '1.0.0',
-  rules: 'modern',
-  combat: [
-    {
-      pass: 'turnStart',
-      macro: handleTurnStart,
-      priority: 50,
-    },
-    {
-      pass: 'turnStartNear',
-      macro: handleTurnStartNear,
-      priority: 50,
-      distance: 30,
-      disposition: 'enemy',
-    },
-  ],
-};
-
-export default macro;
+export default generateConcentrationChordOfPowerEffect({
+  name: 'Irritating Tune',
+  targetDisposition: 'enemy',
+  handleTurnStartNear,
+});
