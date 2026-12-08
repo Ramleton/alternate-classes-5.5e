@@ -1,5 +1,6 @@
 import CPRMacro from 'chris-premades/macro.js';
 import alternateBarbarian from './alternate-barbarian/macros.js';
+import alternateBard from './alternate-bard/macros.js';
 import alternateFighter from './alternate-fighter/macros.js';
 import alternateMonk from './alternate-monk/macros.js';
 import alternatePaladin from './alternate-paladin/macros.js';
@@ -9,6 +10,7 @@ import alternateWarlock from './alternate-warlock/macros.js';
 
 const macros: CPRMacro[] = [
   ...alternateBarbarian,
+  ...alternateBard,
   ...alternateFighter,
   ...alternateMonk,
   ...alternatePaladin,
