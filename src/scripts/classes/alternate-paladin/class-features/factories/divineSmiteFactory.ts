@@ -7,7 +7,7 @@ import {
   spendSpellSlot,
 } from 'automation/spellUtils.js';
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
-import { DamageType } from '../../../../types/damage.js';
+import { DamageType } from '../../../../../types/damage.js';
 import damageWorkflow from './divineSmiteDamage.js';
 
 const MAX_DIVINE_SMITE_UPCAST = 5;

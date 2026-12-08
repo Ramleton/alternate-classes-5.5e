@@ -1,7 +1,7 @@
 import { getActivityData } from 'automation/utils.js';
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 import { HealActivity } from 'fvtt-types/Activity.js';
-import { DivineSmiteData } from '../../class-features/divineSmiteFactory.js';
+import { DivineSmiteData } from '../../class-features/factories/divineSmiteFactory.js';
 import {
   DuringSmiteCallback,
   preSmiteCallback,
