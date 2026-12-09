@@ -9,4 +9,5 @@
   - Check `node_modules/@league-of-foundry-developers/foundry-vtt-types` (or local system types) before guessing Hook signatures or Document schemas.
   - Keep all UI strings in `lang/en.json` and retrieve them with `game.i18n.localize()`.
   - All custom scripts used in automation can be found in src/scripts/**
-  - This module is based off LaserLlama's "Alternate Classes" work
+- This module is based off LaserLlama's "Alternate Classes" work
+- Github Repository: https://github.com/Ramleton/alternate-classes-5.5e
