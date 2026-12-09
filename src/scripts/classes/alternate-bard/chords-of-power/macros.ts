@@ -12,6 +12,8 @@ import irritatingTune from './irritatingTune.js';
 import irritatingTuneEffect from './irritatingTuneEffect.js';
 import layOfAlacrity from './layOfAlacrity.js';
 import layOfAlacrityEffect from './layOfAlacrityEffect.js';
+import mythicAnthem from './mythicAnthem.js';
+import mythicAnthemEffect from './mythicAnthemEffect.js';
 import songOfConfidence from './songOfConfidence.js';
 import songOfConfidenceEffect from './songOfConfidenceEffect.js';
 
@@ -29,6 +31,8 @@ const macros: CPRMacro[] = [
   irritatingTuneEffect,
   layOfAlacrity,
   layOfAlacrityEffect,
+  mythicAnthem,
+  mythicAnthemEffect,
   songOfConfidence,
   songOfConfidenceEffect,
 ];

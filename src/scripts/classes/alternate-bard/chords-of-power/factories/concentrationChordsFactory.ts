@@ -21,6 +21,7 @@ const generateConcentrationChordOfPower = (name: string) => {
               actor: [`ac55e${formattedName}Effect`],
             },
             combat: [`ac55e${formattedName}Effect`],
+            movement: [`ac55e${formattedName}Effect`],
           },
         },
       },
