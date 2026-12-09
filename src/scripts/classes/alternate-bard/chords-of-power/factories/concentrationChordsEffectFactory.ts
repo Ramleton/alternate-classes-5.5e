@@ -9,9 +9,9 @@ import {
 
 interface GenerateConcentrationChordOfPowerEffectProps {
   name: string;
-  targetDisposition: 'enemy' | 'ally' | undefined;
+  targetDisposition?: 'enemy' | 'ally';
   distance?: number;
-  handleTurnStartNear: MacroFunction;
+  handleTurnStartNear?: MacroFunction;
 }
 
 const generateConcentrationChordOfPowerEffect = ({
@@ -20,7 +20,10 @@ const generateConcentrationChordOfPowerEffect = ({
   distance = 30,
   handleTurnStartNear,
 }: GenerateConcentrationChordOfPowerEffectProps) => {
-  const formattedName = name.replaceAll(' ', '');
+  const formattedName = name
+    .split(' ')
+    .map((s) => s.capitalize())
+    .join('');
 
   const handleTurnStart: MacroFunction = async ({ trigger: { entity } }) => {
     const {
@@ -48,7 +51,7 @@ const generateConcentrationChordOfPowerEffect = ({
     await originItem.actor!.endConcentration();
   };
 
-  return {
+  const macro: CPRMacro = {
     identifier: `ac55e${formattedName}Effect`,
     name: `${name}: Source`,
     source: 'Alternate Classes 5.5e',
@@ -60,15 +63,20 @@ const generateConcentrationChordOfPowerEffect = ({
         macro: handleTurnStart,
         priority: 50,
       },
-      {
-        pass: 'turnStartNear',
-        macro: handleTurnStartNear,
-        priority: 50,
-        distance,
-        disposition: targetDisposition,
-      },
     ],
-  } as CPRMacro;
+  };
+
+  if (handleTurnStartNear && targetDisposition) {
+    macro.combat!.push({
+      pass: 'turnStartNear',
+      macro: handleTurnStartNear,
+      priority: 50,
+      distance,
+      disposition: targetDisposition,
+    });
+  }
+
+  return macro;
 };
 
 export default generateConcentrationChordOfPowerEffect;

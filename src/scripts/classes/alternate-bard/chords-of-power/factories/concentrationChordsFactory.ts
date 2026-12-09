@@ -1,7 +1,10 @@
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 
 const generateConcentrationChordOfPower = (name: string) => {
-  const formattedName = name.replaceAll(' ', '');
+  const formattedName = name
+    .split(' ')
+    .map((s) => s.capitalize())
+    .join('');
   const handle: MidiMacroFunction = async ({ workflow }) => {
     const {
       utils: { effectUtils },
