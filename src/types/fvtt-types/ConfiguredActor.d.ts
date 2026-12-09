@@ -288,6 +288,7 @@ declare global {
     classes: Record<string, Item<'class'>>;
     system: CharacterData | NPCData;
     items: Item[];
+    endConcentration: () => Promise<void>;
     type: 'character' | 'npc';
   }
 }
