@@ -8,6 +8,8 @@ import irritatingTune from './irritatingTune.js';
 import irritatingTuneEffect from './irritatingTuneEffect.js';
 import layOfAlacrity from './layOfAlacrity.js';
 import layOfAlacrityEffect from './layOfAlacrityEffect.js';
+import songOfConfidence from './songOfConfidence.js';
+import songOfConfidenceEffect from './songOfConfidenceEffect.js';
 
 const macros: CPRMacro[] = [
   disorientingDirge,
@@ -19,6 +21,8 @@ const macros: CPRMacro[] = [
   irritatingTuneEffect,
   layOfAlacrity,
   layOfAlacrityEffect,
+  songOfConfidence,
+  songOfConfidenceEffect,
 ];
 
 export default macros;
