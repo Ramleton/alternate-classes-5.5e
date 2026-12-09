@@ -1,6 +1,8 @@
 import CPRMacro from 'chris-premades/macro.js';
 import disorientingDirge from './disorientingDirge.js';
 import disorientingDirgeEffect from './disorientingDirgeEffect.js';
+import heroicAnthem from './heroicAnthem.js';
+import heroicAnthemEffect from './heroicAnthemEffect.js';
 import hymnOfCourage from './hymnOfCourage.js';
 import hymnOfCourageEffect from './hymnOfCourageEffect.js';
 import inspiringMelody from './inspiringMelody.js';
@@ -14,6 +16,8 @@ import songOfConfidenceEffect from './songOfConfidenceEffect.js';
 const macros: CPRMacro[] = [
   disorientingDirge,
   disorientingDirgeEffect,
+  heroicAnthem,
+  heroicAnthemEffect,
   hymnOfCourage,
   hymnOfCourageEffect,
   inspiringMelody,

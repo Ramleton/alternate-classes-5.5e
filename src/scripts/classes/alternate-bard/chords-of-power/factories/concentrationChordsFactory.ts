@@ -17,6 +17,9 @@ const generateConcentrationChordOfPower = (name: string) => {
       flags: {
         'chris-premades': {
           macros: {
+            midi: {
+              actor: [`ac55e${formattedName}Effect`],
+            },
             combat: [`ac55e${formattedName}Effect`],
           },
         },
