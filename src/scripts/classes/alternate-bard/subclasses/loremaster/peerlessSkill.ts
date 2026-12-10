@@ -32,7 +32,7 @@ const handleAttack: MidiMacroFunction = async ({ workflow }) => {
   const userId = socketUtils.firstOwner(bard, true);
   const selection = await dialogUtils.confirm(
     'Peerless Skill',
-    'Spend a Bardic Inspiration die and add it to this attack roll?',
+    'You are about to miss this Attack Roll. Spend a Bardic Inspiration die to add it to the Attack Roll?',
     { userId },
   );
   if (!selection) return;
@@ -61,7 +61,7 @@ const handleSkillOrSave: MacroFunction = async ({
   const userId = socketUtils.firstOwner(actor, true);
   const selection = await dialogUtils.confirm(
     'Peerless Skill',
-    'Spend a Bardic Inspiration die and add it to this roll?',
+    'You rolled below the DC. Spend a Bardic Inspiration die and add it to this roll?',
     { userId },
   );
   if (!selection) return;
