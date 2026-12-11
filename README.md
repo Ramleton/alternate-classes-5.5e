@@ -13,7 +13,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 | Class         | Automation Status |
 | :------------ | :---------------: |
 | **Barbarian** |  ✅ Implemented   |
-| **Bard**      |    ❌ Upcoming    |
+| **Bard**      |  ✅ Implemented   |
 | **Cleric**    |    ❌ Upcoming    |
 | **Druid**     |    ❌ Upcoming    |
 | **Fighter**   |  ✅ Implemented   |
