@@ -37,6 +37,7 @@
     "halfling",
     "legact",
     "legres",
+    "Loremaster",
     "Lycan",
     "msak",
     "multiclass",
@@ -72,5 +73,17 @@
   ],
   "files.insertFinalNewline": false,
   "js/ts.preferences.importModuleSpecifierEnding": "js",
-  "js/ts.tsserver.maxMemory": 4096
+  "js/ts.tsserver.maxMemory": 4096,
+  "github.copilot.chat.copilotDebugCommand.enabled": false,
+  "github.copilot.chat.tools.viewImage.enabled": false,
+  "github.copilot.chat.agent.currentEditorContext.enabled": false,
+  "github.copilot.chat.cloudAgent.enabled": false,
+  "github.copilot.chat.imageUpload.enabled": false,
+  "github.copilot.chat.localIndex.enabled": false,
+  "github.copilot.chat.organizationCustomAgents.enabled": false,
+  "github.copilot.chat.organizationInstructions.enabled": false,
+  "github.copilot.chat.reviewAgent.enabled": false,
+  "github.copilot.chat.reviewSelection.enabled": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": false
 }

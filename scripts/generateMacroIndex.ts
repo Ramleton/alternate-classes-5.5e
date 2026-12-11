@@ -14,9 +14,11 @@ const UTILS_FILENAME = 'utils.ts';
 const UTILS_DIRNAME = 'utils';
 const CLASS_FEATURES_DIR = 'class-features';
 const ELDRITCH_INVOCATIONS_DIR = 'eldritch-invocations';
+const CHORDS_OF_POWER_DIR = 'chords-of-power';
 const MYSTIC_TECHNIQUES_DIR = 'mystic-techniques';
 const SUBCLASSES_DIR = 'subclasses';
 const EXPLOIT_HANDLING_DIR = 'handling';
+const FACTORY_DIR = 'factories';
 const DEGREE_DIR_SUFFIX = '-degree';
 const HANDLERS_FILENAME = 'handlers.ts';
 
@@ -27,6 +29,7 @@ const FEATURE_DIRS = [
   CLASS_FEATURES_DIR,
   MYSTIC_TECHNIQUES_DIR,
   ELDRITCH_INVOCATIONS_DIR,
+  CHORDS_OF_POWER_DIR,
 ];
 
 function toCamelCase(fileName: string): string {
@@ -211,7 +214,10 @@ function processClassesFolder(
     // Process nested subclass directories
     if (isDirectory(subclassPath)) {
       const subdirs = readdirSync(subclassPath).filter(
-        (f) => f !== UTILS_DIRNAME && isDirectory(join(subclassPath, f)),
+        (f) =>
+          f !== UTILS_DIRNAME &&
+          f !== FACTORY_DIR &&
+          isDirectory(join(subclassPath, f)),
       );
       const activeSubclasses: string[] = [];
 
