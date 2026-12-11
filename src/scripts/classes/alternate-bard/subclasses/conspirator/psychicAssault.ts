@@ -1,3 +1,4 @@
+import { runActivity } from 'automation/utils.js';
 import { isWeaponAttack } from 'automation/weaponUtils.js';
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 import {
@@ -13,7 +14,7 @@ const handle: MidiMacroFunction = async ({
   const feat = entity as Item<'feat'>;
   if (!isWeaponAttack({ feat, token, workflow })) return;
   const {
-    utils: { dialogUtils, socketUtils, workflowUtils },
+    utils: { dialogUtils, itemUtils, socketUtils, workflowUtils },
   } = chrisPremades;
   if (!getRemainingBardicInspiration(feat.actor!)) return;
   const userId = socketUtils.firstOwner(feat.actor!, true);
@@ -27,6 +28,15 @@ const handle: MidiMacroFunction = async ({
   await workflowUtils.bonusDamage(workflow, `2${bardicInspirationDie.die}`, {
     damageType: 'psychic',
   });
+  // Handle Mental Anguish below
+  const mentalAnguish = itemUtils.getItemByIdentifier(
+    feat.actor!,
+    'ac55eMentalAnguish',
+  ) as Item<'feat'> | undefined;
+  if (!mentalAnguish) return;
+  await runActivity(mentalAnguish, 'save', [
+    workflow.hitTargets.first() as Token,
+  ]);
 };
 
 const macro: CPRMacro = {
