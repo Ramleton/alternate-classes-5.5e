@@ -1,5 +1,4 @@
 import Activity from './Activity.js';
-import Advancement from './Advancement.js';
 import ItemUses from './ItemUses.js';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class FeatSystemData extends foundry.abstract.DataModel<any, any> {
@@ -34,6 +33,8 @@ export class FeatSystemData extends foundry.abstract.DataModel<any, any> {
     value: string;
     subtype: string;
   };
+
+  advancementRootItem?: Item;
 
   [key: string]: unknown;
 }
