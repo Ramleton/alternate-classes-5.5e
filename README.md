@@ -49,6 +49,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 ## Changelog
 
 ### Version 1.6.0 (December 11, 2026)
+*   **Alternate Bard:** Fully implemented and automated the Alternate Bard class, including core class features and subclasses.
 *   **System Enhancements:** Integrated new underlying development updates and improved structural compatibility with the latest Foundry and system versions.
 *   **Workflow Refinements:** Streamlined background execution and performance optimization for automated feature workflows.
 
