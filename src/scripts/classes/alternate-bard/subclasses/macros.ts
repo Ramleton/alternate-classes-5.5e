@@ -3,6 +3,7 @@ import blade from './blade/macros.js';
 import conspirator from './conspirator/macros.js';
 import fool from './fool/macros.js';
 import loremaster from './loremaster/macros.js';
+import mesmer from './mesmer/macros.js';
 import skald from './skald/macros.js';
 
 const macros: CPRMacro[] = [
@@ -10,6 +11,7 @@ const macros: CPRMacro[] = [
   ...conspirator,
   ...fool,
   ...loremaster,
+  ...mesmer,
   ...skald,
 ];
 
