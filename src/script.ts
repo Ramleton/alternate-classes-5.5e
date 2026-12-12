@@ -169,9 +169,9 @@ Hooks.once('init', () => {
     formula: '@attributes.ac.armor + @abilities.cha.mod',
   };
 
-  CONFIG.DND5E.armorClasses.ac55eCharismaAC = {
-    label: 'Charisma AC',
-    formula: '@attributes.ac.armor + @abilities.cha.mod',
+  CONFIG.DND5E.armorClasses.ac55eMonasticAC = {
+    label: 'Monastic AC',
+    formula: '10 + @abilities.wis.mod + @abilities.dex.mod',
   };
 
   CONFIG.DND5E.armorClasses.ac55eCharismaMediumAC = {
