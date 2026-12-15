@@ -21,7 +21,7 @@ const handleTopplingBlow: HelperFunction = async (feat, workflow) => {
     sizeMap[workflow.actor.system.traits.size] >
     sizeMap[feat.actor!.system.traits.size as keyof typeof sizeMap];
   const {
-    utils: { effectUtils, workflowUtils },
+    utils: { effectUtils, genericUtils, workflowUtils },
   } = chrisPremades;
   let saveAdvantageEffect: ActiveEffect | undefined = undefined;
   if (saveAdvantage) {
@@ -47,7 +47,7 @@ const handleTopplingBlow: HelperFunction = async (feat, workflow) => {
   await workflowUtils.syntheticActivityRoll(saveActivity, [workflow.token!], {
     consumeUsage: true,
   });
-  if (saveAdvantageEffect) await saveAdvantageEffect.delete();
+  if (saveAdvantageEffect) await genericUtils.remove(saveAdvantageEffect);
 };
 
 const handleSwiftReprisal: HelperFunction = async (feat, workflow) => {

@@ -24,7 +24,10 @@ const apply = async ({
     targetActor,
     `ac55eEyeForTalentBonus|${workflow.actor.id}`,
   );
-  if (hitEffect) await hitEffect.delete();
+  const {
+    utils: { genericUtils },
+  } = chrisPremades;
+  if (hitEffect) await genericUtils.remove(hitEffect);
   const effectData = {
     name: `Eye for Talent: Bonus`,
     img: item.img,
@@ -43,7 +46,7 @@ const apply = async ({
     targetActor,
     `ac55eEyeForTalentFail|${workflow.actor.id}`,
   );
-  if (failEffect) await failEffect.delete();
+  if (failEffect) await genericUtils.remove(failEffect);
   return true;
 };
 const applyWorkflow: MidiMacroFunction = async ({
@@ -126,9 +129,7 @@ const during = async ({
     workflow.actor,
     [workflow.token!],
   );
-  if (bonusEffect) {
-    bonusEffect.delete();
-  }
+  if (bonusEffect) await genericUtils.remove(bonusEffect);
   if (!checkWorkflow) return;
   if (!checkWorkflow.saves.size) {
     const failEffectData = {
