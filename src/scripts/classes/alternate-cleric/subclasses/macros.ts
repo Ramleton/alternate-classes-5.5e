@@ -3,12 +3,14 @@ import arcanaDomain from './arcana-domain/macros.js';
 import deathDomain from './death-domain/macros.js';
 import lifeDomain from './life-domain/macros.js';
 import lightDomain from './light-domain/macros.js';
+import tempestDomain from './tempest-domain/macros.js';
 
 const macros: CPRMacro[] = [
   ...arcanaDomain,
   ...deathDomain,
   ...lifeDomain,
   ...lightDomain,
+  ...tempestDomain,
 ];
 
 export default macros;
