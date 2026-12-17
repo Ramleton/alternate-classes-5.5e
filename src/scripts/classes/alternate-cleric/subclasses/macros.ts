@@ -5,6 +5,7 @@ import lifeDomain from './life-domain/macros.js';
 import lightDomain from './light-domain/macros.js';
 import tempestDomain from './tempest-domain/macros.js';
 import trickeryDomain from './trickery-domain/macros.js';
+import warDomain from './war-domain/macros.js';
 
 const macros: CPRMacro[] = [
   ...arcanaDomain,
@@ -13,6 +14,7 @@ const macros: CPRMacro[] = [
   ...lightDomain,
   ...tempestDomain,
   ...trickeryDomain,
+  ...warDomain,
 ];
 
 export default macros;
