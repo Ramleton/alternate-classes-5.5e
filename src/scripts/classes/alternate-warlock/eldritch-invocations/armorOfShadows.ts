@@ -12,13 +12,14 @@ const handle: MidiMacroFunction = async ({ trigger: { entity } }) => {
   const feat = entity as Item<'feat'>;
   if (!feat.actor) return;
   const {
-    utils: { effectUtils },
+    utils: { effectUtils, genericUtils },
   } = chrisPremades;
   const armorOfShadowsEffect = effectUtils.getEffectByIdentifier(
     feat.actor,
     'ac55eArmorOfShadowsEffect',
   );
-  if (armorOfShadowsEffect) return await armorOfShadowsEffect.delete();
+  if (armorOfShadowsEffect)
+    return await genericUtils.remove(armorOfShadowsEffect);
   const pactAbility = getPactAbility(feat.actor);
   const calc = CALC_MAP[pactAbility] ?? CALC_MAP.cha;
   const effectData: EffectData = {

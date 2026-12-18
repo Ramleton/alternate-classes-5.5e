@@ -76,7 +76,7 @@ const endRage: MacroFunction = async ({
   }
 
   if (lastRound === currentRound! + 1) return;
-  await effect.delete();
+  await genericUtils.remove(effect);
 };
 
 const resetOnCombatStart: MacroFunction = async ({ trigger: { entity } }) => {
@@ -97,7 +97,7 @@ const unstoppable: MidiMacroFunction = async ({
   if (!ditem || ditem.newHP) return;
   const effect = entity as unknown as ActiveEffect;
   const {
-    utils: { itemUtils },
+    utils: { genericUtils, itemUtils },
   } = chrisPremades;
   const unstoppable = itemUtils.getItemByIdentifier(
     effect.parent! as Actor5e,
@@ -110,7 +110,7 @@ const unstoppable: MidiMacroFunction = async ({
   ditem.hpDamage = ditem.totalDamage;
   ditem.damageDetail.forEach((i) => (i.value = 0));
   ditem.damageDetail[0].value = ditem.totalDamage;
-  await effect.delete();
+  await genericUtils.remove(effect);
 };
 
 const unstoppableSaveBonus: MacroFunction = async ({

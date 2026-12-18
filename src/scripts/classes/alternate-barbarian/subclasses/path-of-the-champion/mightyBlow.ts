@@ -31,7 +31,7 @@ const handle: MidiMacroFunction = async ({ trigger: { entity }, workflow }) => {
     },
   );
   if (!selection) return;
-  await rage.delete();
+  await genericUtils.remove(rage);
   await genericUtils.update(feat, {
     'system.uses.spent': feat.system.uses.spent + 1,
   });

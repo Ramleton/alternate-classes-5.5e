@@ -5,13 +5,13 @@ const handle: MidiMacroFunction = async ({ trigger: { entity } }) => {
   const feat = entity as Item<'feat'>;
   if (!feat.actor) return;
   const {
-    utils: { effectUtils },
+    utils: { effectUtils, genericUtils },
   } = chrisPremades;
   const cloakOfDecayEffect = effectUtils.getEffectByIdentifier(
     feat.actor,
     'ac55eCloakOfDecayEffect',
   );
-  if (cloakOfDecayEffect) return await cloakOfDecayEffect.delete();
+  if (cloakOfDecayEffect) return await genericUtils.remove(cloakOfDecayEffect);
   const effectData: EffectData = {
     name: 'Cloak of Decay',
     icon: feat.img!,
