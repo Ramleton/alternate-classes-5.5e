@@ -14,7 +14,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 | :------------ | :---------------: |
 | **Barbarian** |  ✅ Implemented   |
 | **Bard**      |  ✅ Implemented   |
-| **Cleric**    |    ❌ Upcoming    |
+| **Cleric**    |  ✅ Implemented   |
 | **Druid**     |    ❌ Upcoming    |
 | **Fighter**   |  ✅ Implemented   |
 | **Monk**      |  ✅ Implemented   |
@@ -49,7 +49,8 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 ## Changelog
 
 ### Version 1.7.0 (December 18, 2026)
-*   **System Improvements:** Implemented underlying development updates and architectural enhancements for improved performance and compatibility.
+*   **Alternate Cleric:** Fully implemented and automated the Alternate Cleric class, including core class features and subclasses.
+*   **System Enhancements:** Implemented underlying development updates and architectural enhancements for improved performance and compatibility.
 *   **Workflow Optimizations:** Refined backend execution to ensure smoother feature automation and stability across supported classes.
 
 ### Version 1.6.0 (December 11, 2026)
