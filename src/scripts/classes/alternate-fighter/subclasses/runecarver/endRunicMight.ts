@@ -1,12 +1,15 @@
 import CPRMacro from 'chris-premades/macro.js';
 
 async function workflow({ trigger: { entity: item } }) {
-  const { utils: { effectUtils } } = chrisPremades;
+  const {
+    utils: { effectUtils, genericUtils },
+  } = chrisPremades;
   const effect = effectUtils.getEffectByIdentifier(
     item.actor,
     'ac55eRunicMightEffect',
   );
-  await effect.delete();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  await genericUtils.remove(effect as any);
 }
 const macro: CPRMacro = {
   identifier: 'ac55eEndRunicMight',

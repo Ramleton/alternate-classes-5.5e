@@ -14,7 +14,7 @@ const conjurePsiblade: MidiMacroFunction = async ({ trigger: { entity } }) => {
     feat.actor!,
     'ac55ePsiBladeItem',
   );
-  if (previousPsiblade) await previousPsiblade.delete();
+  if (previousPsiblade) await genericUtils.remove(previousPsiblade);
   const psiBlade = (await compendiumUtils.getItemFromCompendium(
     ac55ePackIDs.equipment,
     'Psi Blade',

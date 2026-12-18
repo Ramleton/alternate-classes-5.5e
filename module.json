@@ -185,5 +185,6 @@
       "path": "lang/en.json",
       "flags": {}
     }
-  ]
+  ],
+  "socket": true
 }

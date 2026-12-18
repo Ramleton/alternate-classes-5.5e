@@ -218,7 +218,7 @@ const use: MidiMacroFunction = async ({ trigger: { entity }, workflow }) => {
 
 const removeEffectOnHit: MidiMacroFunction = async ({ workflow }) => {
   const {
-    utils: { effectUtils },
+    utils: { effectUtils, genericUtils },
   } = chrisPremades;
   if (!workflow.hitTargets.size) return;
   const target = workflow.hitTargets.first() as Token;
@@ -229,7 +229,7 @@ const removeEffectOnHit: MidiMacroFunction = async ({ workflow }) => {
     'ac55eKnowledgeOfTheHuntEffect',
   );
   if (!effect) return;
-  await effect.delete();
+  await genericUtils.remove(effect);
 };
 
 const macro: CPRMacro = {
