@@ -11,9 +11,10 @@ const handleDamageReduction: MidiMacroFunction = async ({
   const effect = entity as MidiActiveEffect;
   if (!effect) return;
   const currArcaneWardHP = parseInt(effect.name.split(' ')[2]);
+  if (!currArcaneWardHP) return;
+
   const absorbed = Math.min(currArcaneWardHP, ditem.totalDamage);
   const newArcaneWardHP = currArcaneWardHP - absorbed;
-
   const {
     utils: { genericUtils, workflowUtils },
   } = chrisPremades;
@@ -53,6 +54,36 @@ const regenWard: MidiMacroFunction = async ({
   await genericUtils.update(effect, { name: `Arcane Ward: ${hpAmount} HP` });
 };
 
+const projectedDamageReduction: MidiMacroFunction = async ({
+  trigger: { entity, token },
+  workflow,
+  ditem,
+}) => {
+  if (!ditem) return;
+  const target = workflow.hitTargets.first() as Token;
+  if (!target) return;
+  if (target.document.disposition !== CONST.TOKEN_DISPOSITIONS.FRIENDLY) return;
+  const {
+    utils: { actorUtils, genericUtils, tokenUtils, workflowUtils },
+  } = chrisPremades;
+  if (tokenUtils.getDistance(token, target) > 30) return;
+  if (!tokenUtils.canSee(token, target)) return;
+  const effect = entity as MidiActiveEffect;
+  if (!effect) return;
+  if (actorUtils.hasUsedReaction(token.actor!)) return;
+  if (token.actor!.classes['alternate-wizard'].system.levels < 6) return;
+
+  const currArcaneWardHP = parseInt(effect.name.split(' ')[2]);
+  if (!currArcaneWardHP) return;
+  const absorbed = Math.min(currArcaneWardHP, ditem.totalDamage);
+  const newArcaneWardHP = currArcaneWardHP - absorbed;
+
+  await genericUtils.update(effect, {
+    name: `Arcane Ward: ${newArcaneWardHP} HP`,
+  });
+  workflowUtils.modifyDamageAppliedFlat(ditem, -absorbed);
+};
+
 const macro: CPRMacro = {
   identifier: 'ac55eArcaneWardEffect',
   name: 'Abjurer: Arcane Ward Effect',
@@ -64,6 +95,11 @@ const macro: CPRMacro = {
       {
         pass: 'targetDamageRollComplete',
         macro: handleDamageReduction,
+        priority: 990,
+      },
+      {
+        pass: 'sceneDamageRollComplete',
+        macro: projectedDamageReduction,
         priority: 990,
       },
       {
