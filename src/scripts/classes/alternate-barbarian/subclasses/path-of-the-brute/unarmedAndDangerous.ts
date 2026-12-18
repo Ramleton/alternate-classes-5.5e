@@ -33,7 +33,7 @@ const handle: MidiMacroFunction = async ({ trigger: { entity } }) => {
       },
     },
   });
-  if (oldUnarmedStrikeItem) await oldUnarmedStrikeItem.delete();
+  if (oldUnarmedStrikeItem) await genericUtils.remove(oldUnarmedStrikeItem);
 };
 
 const macro: CPRMacro = {

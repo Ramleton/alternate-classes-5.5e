@@ -26,7 +26,7 @@ const handle: MysticTechniqueHandler = async ({
   const target = workflow.hitTargets.first()! as Token;
   const feat = entity as Item<'feat'>;
   const {
-    utils: { actorUtils, effectUtils, tokenUtils },
+    utils: { actorUtils, effectUtils, genericUtils, tokenUtils },
   } = chrisPremades;
   let effect: ActiveEffect | null = null;
   const isSmaller = actorUtils.compareSize(feat.actor!, target.actor!, '<');
@@ -54,7 +54,7 @@ const handle: MysticTechniqueHandler = async ({
     effect = await effectUtils.createEffect(target.actor!, effectData);
   }
   const saveWorkflow = await runActivity(technique, 'save', [target]);
-  if (effect) await effect.delete();
+  if (effect) await genericUtils.remove(effect);
   if (!saveWorkflow?.failedSaves?.size) return;
   const wisMod = feat.actor!.system.abilities.wis.mod ?? 0;
   await tokenUtils.pushToken(token, target, wisMod * 5);

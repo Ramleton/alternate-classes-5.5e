@@ -169,9 +169,9 @@ Hooks.once('init', () => {
     formula: '@attributes.ac.armor + @abilities.cha.mod',
   };
 
-  CONFIG.DND5E.armorClasses.ac55eCharismaAC = {
-    label: 'Charisma AC',
-    formula: '@attributes.ac.armor + @abilities.cha.mod',
+  CONFIG.DND5E.armorClasses.ac55eMonasticAC = {
+    label: 'Monastic AC',
+    formula: '10 + @abilities.wis.mod + @abilities.dex.mod',
   };
 
   CONFIG.DND5E.armorClasses.ac55eCharismaMediumAC = {
@@ -504,4 +504,40 @@ Hooks.on('ready', () => {
   } = chrisPremades;
   macroUtils.registerMacros(macros);
   console.log('Alternate Classes 5e | Registered CPR Macros');
+});
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let socket: any;
+
+export const getSocket = () => {
+  if (!socket) throw new Error('[AC55e] Socket not registered yet');
+  return socket;
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+Hooks.once('socketlib.ready' as any, async () => {
+  socket = await socketlib.registerModule('alternate-classes-55e');
+
+  // Roll an item on whichever client this runs on
+  socket.register(
+    'rollItem',
+    async (itemUuid: string, targetUuids: string[]) => {
+      const item = (await fromUuid(itemUuid)) as Item<'weapon'> | null;
+      if (!item?.actor) return;
+      const targets = (
+        await Promise.all(targetUuids.map((uuid) => fromUuid(uuid)))
+      )
+        .map((doc) => (doc as TokenDocument | null)?.object)
+        .filter((t): t is Token => !!t);
+      if (!targets.length) {
+        console.warn('[AC55e] rollItem: no targets found on this client');
+        return;
+      }
+      await chrisPremades.utils.workflowUtils.syntheticItemDataRoll(
+        item,
+        item.actor,
+        targets,
+      );
+    },
+  );
 });

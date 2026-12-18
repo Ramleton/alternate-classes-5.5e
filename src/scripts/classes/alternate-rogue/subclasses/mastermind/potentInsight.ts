@@ -20,6 +20,7 @@ const prompt: MidiMacroFunction = async ({
       constants,
       dialogUtils,
       effectUtils,
+      genericUtils,
       socketUtils,
       workflowUtils,
     },
@@ -34,7 +35,7 @@ const prompt: MidiMacroFunction = async ({
     'ac55eTacticalAcumenEffect',
   );
   if (!tacticalAcumenEffect) return;
-  await tacticalAcumenEffect.delete();
+  await genericUtils.remove(tacticalAcumenEffect);
   if (!tacticalAcumenEffect.origin!.includes(feat.actor!.id!)) return;
   const selection = await dialogUtils.confirm(
     feat.name,

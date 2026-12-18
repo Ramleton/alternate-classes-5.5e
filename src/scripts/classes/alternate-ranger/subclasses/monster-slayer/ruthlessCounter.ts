@@ -23,6 +23,7 @@ const prompt: MidiMacroFunction = async ({
       actorUtils,
       dialogUtils,
       effectUtils,
+      genericUtils,
       socketUtils,
       tokenUtils,
       workflowUtils,
@@ -79,7 +80,7 @@ const prompt: MidiMacroFunction = async ({
     );
     if (!sourceEffect || !effects.length) return;
     const effect = effects.filter((e) => e.origin === sourceEffect.uuid)[0];
-    return await effect.delete();
+    return await genericUtils.remove(effect);
   }
   const saveWorkflow = await runActivity(feat, 'save', [workflow.token!]);
   if (!saveWorkflow || !saveWorkflow.failedSaves.size) return;

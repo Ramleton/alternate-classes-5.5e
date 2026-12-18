@@ -24,7 +24,7 @@ const use: MidiMacroFunction = async ({ trigger: { entity }, workflow }) => {
   const checkDC = 8 + targetCR;
   searchActivityData.check.dc.value = '' + checkDC;
   const {
-    utils: { effectUtils, workflowUtils },
+    utils: { effectUtils, genericUtils, workflowUtils },
   } = chrisPremades;
   const effect = effectUtils.getEffectByIdentifier(
     targetActor,
@@ -57,7 +57,7 @@ const use: MidiMacroFunction = async ({ trigger: { entity }, workflow }) => {
     [target],
   );
   if (bonusEffect) {
-    await bonusEffect.delete();
+    await genericUtils.remove(bonusEffect);
   }
   if (!checkWorkflow.saves.size) return;
   const targetChanges: EffectChange[] = [

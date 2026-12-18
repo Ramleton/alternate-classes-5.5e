@@ -37,7 +37,7 @@ const maximizeDamage: MidiMacroFunction = async ({
 }) => {
   const feat = entity as Item<'feat'>;
   const {
-    utils: { effectUtils },
+    utils: { effectUtils, genericUtils },
   } = chrisPremades;
   if (!feat.actor!.flags['alternate-classes-55e']?.foeSlayer) return;
   const newDamageRolls = workflow.damageRolls.map(
@@ -50,7 +50,7 @@ const maximizeDamage: MidiMacroFunction = async ({
     target.actor!,
     'ac55eRangersQuarryTarget',
   );
-  await targetEffect!.delete();
+  await genericUtils.remove(targetEffect!);
 };
 
 const post: MidiMacroFunction = async ({
