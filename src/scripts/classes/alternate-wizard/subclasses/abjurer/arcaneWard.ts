@@ -8,6 +8,17 @@ const createWard: MidiMacroFunction = async ({
 }) => {
   if (workflow.item.type !== 'spell') return;
   if (workflow.item.system.school !== 'abj') return;
+  const deltas = workflow.chatCard?.system?.deltas?.actor as {
+    keyPath: string;
+    delta: number;
+  }[];
+  if (
+    !deltas?.some(
+      (entry) =>
+        entry.keyPath.startsWith('system.spells.spell') && entry.delta < 0,
+    )
+  )
+    return;
   const feat = entity as Item<'feat'>;
   if (!feat.system.uses!.value) return;
   const {
@@ -26,7 +37,7 @@ const createWard: MidiMacroFunction = async ({
   );
   if (!selection) return;
   const hpAmount =
-    feat.actor!.classes['alternate-wizard'].system.levels +
+    2 * feat.actor!.classes['alternate-wizard'].system.levels +
     feat.actor!.system.abilities.int.mod;
   const effectData: EffectData = {
     name: `Arcane Ward: ${hpAmount} HP`,
@@ -36,6 +47,13 @@ const createWard: MidiMacroFunction = async ({
     flags: {
       dae: {
         specialDuration: ['longRest'],
+      },
+      'chris-premades': {
+        macros: {
+          midi: {
+            actor: [ARCANE_WARD_ID],
+          },
+        },
       },
     },
     changes: [],
@@ -59,7 +77,8 @@ const regenWard: MidiMacroFunction = async ({
   }[];
   if (
     !deltas?.some(
-      (entry) => entry.keyPath.startsWith('system.spells.') && entry.delta < 0,
+      (entry) =>
+        entry.keyPath.startsWith('system.spells.spell') && entry.delta < 0,
     )
   )
     return;
@@ -73,7 +92,8 @@ const regenWard: MidiMacroFunction = async ({
   const spellLevel = parseInt(
     deltas
       .find((entry) => entry.keyPath.startsWith('system.spells.spell'))!
-      .keyPath.charAt(5),
+      .keyPath.split('.')[2]
+      .charAt(5),
   );
   const hpAmount = parseInt(effect.name.split(' ')[2]) + 2 * spellLevel;
   await genericUtils.update(effect, { name: `Arcane Ward: ${hpAmount} HP` });

@@ -48,7 +48,8 @@ const regenWard: MidiMacroFunction = async ({
   const spellLevel = parseInt(
     deltas
       .find((entry) => entry.keyPath.startsWith('system.spells.spell'))!
-      .keyPath.charAt(5),
+      .keyPath.split('.')[2]
+      .charAt(5),
   );
   const hpAmount = parseInt(effect.name.split(' ')[2]) + 2 * spellLevel;
   await genericUtils.update(effect, { name: `Arcane Ward: ${hpAmount} HP` });
@@ -93,12 +94,12 @@ const macro: CPRMacro = {
   midi: {
     actor: [
       {
-        pass: 'targetDamageRollComplete',
+        pass: 'targetApplyDamage',
         macro: handleDamageReduction,
         priority: 990,
       },
       {
-        pass: 'sceneDamageRollComplete',
+        pass: 'sceneApplyDamage',
         macro: projectedDamageReduction,
         priority: 990,
       },
