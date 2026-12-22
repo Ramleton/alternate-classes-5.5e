@@ -75,6 +75,8 @@ export interface EffectFlags {
       origin?: string;
       [key: string]: unknown;
     };
+    damageType?: DamageType;
+    [key: string]: unknown;
   };
   'chris-premades'?: {
     conditions?: string[];
