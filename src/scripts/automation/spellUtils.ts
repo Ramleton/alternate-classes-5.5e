@@ -115,6 +115,8 @@ export const spendLowestLevelSpellSlot = async (
 
 export const promptSpellSlotChoice = async (
   actor: Actor5e,
+  title?: string,
+  content?: string,
 ): Promise<SpellLevel | null> => {
   const {
     utils: { dialogUtils, socketUtils },
@@ -133,22 +135,25 @@ export const promptSpellSlotChoice = async (
 
   if (availableLevels.length === 0) return null;
 
-  const buttons = availableLevels.map((level) => {
-    const slotData = spellData[`ac55eSpell${level}` as CombinedKeys];
-    return [
-      slotData.label + ` (${slotData.value}/${slotData.max})`,
-      '' + level,
-    ] as [string, string];
-  });
+  const buttons = [
+    ...availableLevels.map((level) => {
+      const slotData = spellData[`ac55eSpell${level}` as CombinedKeys];
+      return [
+        slotData.label + ` (${slotData.value}/${slotData.max})`,
+        '' + level,
+      ];
+    }),
+    ['Cancel', 'cancel'],
+  ] as [string, string][];
 
   const chosenLevelRaw = await dialogUtils.buttonDialog(
-    'Spend Spell Slot',
-    'Choose a spell slot level to spend:',
+    title ?? 'Spend Spell Slot',
+    content ?? 'Choose a spell slot level to spend:',
     buttons,
     { userId: socketUtils.firstOwner(actor, true) },
   );
 
-  if (!chosenLevelRaw) return null;
+  if (!chosenLevelRaw || chosenLevelRaw === 'cancel') return null;
 
   const chosenLevel = Number(chosenLevelRaw) as SpellLevel;
 

@@ -85,7 +85,6 @@ const resetOnCombatStart: MacroFunction = async ({ trigger: { entity } }) => {
     utils: { genericUtils },
   } = chrisPremades;
   const combat = game.combat!;
-  console.log(combat.combatants, effect.parent!.id);
   if (!combat.combatants.find((c) => c.actorId === effect.parent!.id)) return;
   await genericUtils.setFlag(effect, 'alternate-classes-55e', 'lastRound', 1);
 };

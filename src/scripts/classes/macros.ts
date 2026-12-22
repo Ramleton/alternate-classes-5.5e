@@ -8,6 +8,7 @@ import alternatePaladin from './alternate-paladin/macros.js';
 import alternateRanger from './alternate-ranger/macros.js';
 import alternateRogue from './alternate-rogue/macros.js';
 import alternateWarlock from './alternate-warlock/macros.js';
+import alternateWizard from './alternate-wizard/macros.js';
 
 const macros: CPRMacro[] = [
   ...alternateBarbarian,
@@ -19,6 +20,7 @@ const macros: CPRMacro[] = [
   ...alternateRanger,
   ...alternateRogue,
   ...alternateWarlock,
+  ...alternateWizard,
 ];
 
 export default macros;
