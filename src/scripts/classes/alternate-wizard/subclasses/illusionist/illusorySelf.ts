@@ -1,4 +1,5 @@
 import { getSpellData } from 'automation/spellUtils.js';
+import { runActivity } from 'automation/utils.js';
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 
 const handle: MidiMacroFunction = async ({
@@ -28,6 +29,7 @@ const handle: MidiMacroFunction = async ({
     { userId },
   );
   if (!selection) return;
+  await runActivity(feat, 'use', []);
   await Teleport.target(token, token, { range: 10 });
   workflow.aborted = true;
 };
