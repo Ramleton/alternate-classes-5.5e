@@ -34,6 +34,15 @@ Hooks.once('init', () => {
   };
   console.log('Alternate Classes 5e | Initialized activity activation types');
 
+  CONFIG.DND5E.actorSizes.dm = {
+    abbreviation: 'Dm',
+    capacityMultiplier: 0.25,
+    hitDie: 1,
+    label: 'Diminutive',
+    numerical: -1,
+    token: 0.25,
+  };
+
   class AC55ePactMagicSpellcasting
     extends dnd5e.dataModels.spellcasting.SingleLevelSpellcasting
   {
