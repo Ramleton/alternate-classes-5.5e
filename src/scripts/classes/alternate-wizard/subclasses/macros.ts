@@ -3,7 +3,14 @@ import abjurer from './abjurer/macros.js';
 import conjurer from './conjurer/macros.js';
 import enchanter from './enchanter/macros.js';
 import evoker from './evoker/macros.js';
+import illusionist from './illusionist/macros.js';
 
-const macros: CPRMacro[] = [...abjurer, ...conjurer, ...enchanter, ...evoker];
+const macros: CPRMacro[] = [
+  ...abjurer,
+  ...conjurer,
+  ...enchanter,
+  ...evoker,
+  ...illusionist,
+];
 
 export default macros;
