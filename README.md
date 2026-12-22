@@ -23,7 +23,7 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 | **Rogue**     |  ✅ Implemented   |
 | **Sorcerer**  |    ❌ Upcoming    |
 | **Warlock**   |  ✅ Implemented   |
-| **Wizard**    |    ❌ Upcoming    |
+| **Wizard**    |  ✅ Implemented   |
 
 ## Installation
 
@@ -47,6 +47,11 @@ This module adds comprehensive D&D 5e alternate class and subclass options with 
 - **Active Token Effects** — v1.1.1 or later (required for automation)
 
 ## Changelog
+
+### Version 1.8.0 (December 22, 2026)
+* **Alternate Wizard:** Fully implemented and automated the Alternate Wizard class, including core class features and subclasses.
+*   **System Enhancements:** Implemented underlying development updates and architectural enhancements for improved performance and compatibility.
+*   **Workflow Optimizations:** Refined backend execution to ensure smoother feature automation and stability across supported classes.
 
 ### Version 1.7.0 (December 18, 2026)
 *   **Alternate Cleric:** Fully implemented and automated the Alternate Cleric class, including core class features and subclasses.
