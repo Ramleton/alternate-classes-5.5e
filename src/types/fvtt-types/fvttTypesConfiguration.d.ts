@@ -3,6 +3,7 @@ import ClassSystemData from './ClassSystemData.js';
 import ConsumableSystemData from './ConsumableSystemData.js';
 import EquipmentSystemData from './EquipmentSystemData.js';
 import FeatSystemData from './FeatSystemData.js';
+import SpellSystemData from './SpellSystemData.js';
 import WeaponSystemData from './WeaponSystemData.js';
 export {};
 
@@ -20,6 +21,7 @@ declare module 'fvtt-types/configuration' {
       class: typeof ClassSystemData;
       equipment: typeof EquipmentSystemData;
       consumable: typeof ConsumableSystemData;
+      spell: typeof SpellSystemData;
     };
   }
 }
