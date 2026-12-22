@@ -5,10 +5,8 @@ const handle: MacroFunction = async ({ trigger: { entity, roll } }) => {
   const actor = feat.actor;
   if (!actor) return;
 
-  // Only a failed save qualifies. With no DC on the roll we can't tell
-  // whether it failed, so skip rather than prompt on every save.
   const dc = roll.options.target as number | undefined;
-  if (roll.total >= dc) return;
+  if (!dc || roll.total >= dc) return;
 
   const {
     utils: { actorUtils, dialogUtils, genericUtils, itemUtils, socketUtils },
