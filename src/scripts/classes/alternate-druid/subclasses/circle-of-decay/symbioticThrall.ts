@@ -66,6 +66,9 @@ const handle: MidiMacroFunction = async ({
     await genericUtils.update(target.document, {
       disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
     });
+    await genericUtils.update(target, {
+      name: target.name + ' (Fungal Guardian)',
+    });
     effectData.name = `${feat.name}: ${target.id}`;
     await effectUtils.createEffect(feat.actor!, effectData, {
       parentEntity: target.document,
@@ -79,15 +82,43 @@ const handleRecoverSpawn: MidiMacroFunction = async ({ workflow }) => {
   if (!workflow.symbioticThralls) return;
   const druidLevel = workflow.actor.classes['alternate-druid'].system.levels;
   const {
-    utils: { genericUtils, socketUtils },
+    utils: { effectUtils, genericUtils, itemUtils, socketUtils },
   } = chrisPremades;
+  const virulentSpores = itemUtils.getItemByIdentifier(
+    workflow.actor!,
+    'ac55eVirulentSpores',
+  ) as Item<'feat'> | undefined;
+  let summonMiasmaOfSpores: EffectData | undefined = undefined;
+  if (virulentSpores) {
+    summonMiasmaOfSpores = {
+      name: 'Virulent Spores: Miasma of Spores',
+      icon: virulentSpores?.img,
+      duration: {},
+      origin: workflow.actor.uuid!,
+      flags: {
+        'chris-premades': {
+          macros: {
+            combat: ['ac55eSummonMiasmaOfSporesEffect'],
+          },
+        },
+      },
+      changes: [],
+      statuses: [],
+    };
+  }
   const userId = socketUtils.firstOwner(workflow.actor, true);
   for (const target of workflow.symbioticThralls) {
     await genericUtils.update(target.actor!, {
       'system.attributes.hp.max': druidLevel * 2,
       'system.attributes.hp.value': druidLevel * 2,
+      'system.details.type.value': 'undead',
+      name: target.actor!.name + ' (Fungal Guardian)',
       [`ownership.${userId}`]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER,
     });
+    if (summonMiasmaOfSpores)
+      await effectUtils.createEffect(target.actor!, summonMiasmaOfSpores, {
+        rules: 'modern',
+      });
   }
 };
 
