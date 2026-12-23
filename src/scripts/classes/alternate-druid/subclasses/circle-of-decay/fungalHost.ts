@@ -6,8 +6,9 @@ const handleAddNecroticDamage: MidiMacroFunction = async ({ workflow }) => {
     workflow.item.type === 'spell' &&
     isValidDruidSource(workflow.item.system.sourceItem);
   if (workflow.activity.type !== 'attack' && !isDruidSpell) return;
-  if (!workflow.activity.system.damage) return;
-  workflow.activity.system.damage.parts[0].types.add('necrotic');
+  if (!workflow.activity.damage) return;
+  if (workflow.activity.damage.parts[0].types.has('necrotic')) return;
+  workflow.activity.damage.parts[0].types.add('necrotic');
 };
 
 const handleSymbioticColony: MidiMacroFunction = async ({
@@ -57,14 +58,14 @@ const handleSymbioticColony: MidiMacroFunction = async ({
 
 const macro: CPRMacro = {
   identifier: 'ac55eFungalHost',
-  name: 'Circle Of Decay: Fungal Host',
+  name: 'Circle of Decay: Fungal Host',
   source: 'Alternate Classes 5.5e',
   version: '1.0.0',
   rules: 'modern',
   midi: {
     actor: [
       {
-        pass: 'preambleComplete',
+        pass: 'postAttackRoll',
         macro: handleAddNecroticDamage,
         priority: 0,
       },

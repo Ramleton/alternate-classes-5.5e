@@ -112,7 +112,7 @@ export interface EffectFlags {
     macroRepeat?: 'none' | string;
     showIcon?: boolean;
     specialDuration?: DAESpecialDuration[];
-    stackable?: 'noneName' | string;
+    stackable?: 'noneName' | 'noneNameOnly' | unknown;
     stacks?: number;
     [key: string]: unknown;
   };

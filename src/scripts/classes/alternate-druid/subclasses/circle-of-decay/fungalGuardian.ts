@@ -33,7 +33,7 @@ const handle: MacroFunction = async ({
 
 const macro: CPRMacro = {
   identifier: 'ac55eFungalGuardian',
-  name: 'Circle Of Decay: Fungal Guardian',
+  name: 'Circle of Decay: Fungal Guardian',
   source: 'Alternate Classes 5.5e',
   version: '1.0.0',
   rules: 'modern',
