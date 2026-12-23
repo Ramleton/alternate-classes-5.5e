@@ -16,7 +16,7 @@ const handleSymbioticColony: MidiMacroFunction = async ({
   ditem,
 }) => {
   const {
-    utils: { tokenUtils, genericUtils },
+    utils: { effectUtils, genericUtils, tokenUtils },
   } = chrisPremades;
   const target = workflow.targets.first() as Token;
   if (tokenUtils.getDistance(token, target) > 15) return;
@@ -31,13 +31,19 @@ const handleSymbioticColony: MidiMacroFunction = async ({
     .reduce((acc, d) => acc + d.value, 0);
   if (!necroticDamage) return;
   const feat = entity as Item<'feat'>;
-  const healAmount = Math.min(
-    necroticDamage,
-    feat.actor!.classes['alternate-druid'].system.levels,
+  const effect = effectUtils.getEffectByIdentifier(
+    feat.actor!,
+    'ac55eFungalGuardian',
   );
+  const druidLevel = feat.actor!.classes['alternate-druid'].system.levels;
+  const newTempHP = effect
+    ? Math.min(
+        2 * druidLevel,
+        feat.actor!.system.attributes.hp.temp + necroticDamage,
+      )
+    : necroticDamage;
   await genericUtils.update(feat.actor!, {
-    'system.attributes.hp.temp':
-      feat.actor!.system.attributes.hp.temp + healAmount,
+    'system.attributes.hp.temp': newTempHP,
   });
 };
 
