@@ -16,7 +16,7 @@ const handleSymbioticColony: MidiMacroFunction = async ({
   ditem,
 }) => {
   const {
-    utils: { effectUtils, genericUtils, tokenUtils },
+    utils: { effectUtils, genericUtils, itemUtils, tokenUtils },
   } = chrisPremades;
   const target = workflow.targets.first() as Token;
   if (tokenUtils.getDistance(token, target) > 15) return;
@@ -42,6 +42,14 @@ const handleSymbioticColony: MidiMacroFunction = async ({
         feat.actor!.system.attributes.hp.temp + necroticDamage,
       )
     : necroticDamage;
+  const elderColony = itemUtils.getItemByIdentifier(
+    feat.actor!,
+    'ac55eElderColony',
+  );
+  if (elderColony && feat.actor!.system.attributes.hp.pct < 50)
+    return await genericUtils.update(feat.actor!, {
+      'system.attributes.hp.value': newTempHP,
+    });
   await genericUtils.update(feat.actor!, {
     'system.attributes.hp.temp': newTempHP,
   });
