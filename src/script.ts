@@ -148,6 +148,64 @@ Hooks.once('init', () => {
     'Alternate Classes 5e | Initialized Alternate Classes Spellcasting',
   );
 
+  class AltSorcererSpellcasting
+    extends dnd5e.dataModels.spellcasting.MultiLevelSpellcasting
+  {
+    /** @override */
+    // eslint-disable-next-line @typescript-eslint/class-literal-property-style
+    static get TYPE() {
+      return 'altSorcerer';
+    }
+  }
+
+  dnd5e.dataModels.spellcasting.SpellcastingModel.TYPES.altSorcerer =
+    AltSorcererSpellcasting;
+
+  CONFIG.DND5E.spellcasting.altSorcerer = {
+    label: 'Alternate Sorcerer',
+    type: 'multi',
+    order: 15,
+    cantrips: true,
+    prepares: false,
+    img: 'icons/magic/air/air-smoke-casting.webp',
+    table: [
+      [1],
+      [1],
+      [1, 1],
+      [1, 1],
+      [1, 1, 1],
+      [1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ],
+    progression: {
+      altSorcerer: {
+        label: 'Alternate Sorcerer',
+        divisor: 1,
+        roundUp: true,
+      },
+    },
+    exclusive: {
+      slots: true,
+      spells: false,
+    },
+  };
+  console.log(
+    'Alternate Classes 5e | Initialized Alternate Sorcerer Spellcasting',
+  );
+
   /**
    * Add Rest Recovery for Alternate Classes Spellcasting Types
    */
@@ -155,6 +213,7 @@ Hooks.once('init', () => {
   CONFIG.DND5E.restTypes.long.recoverSpellSlotTypes.add('ac55ePact');
   CONFIG.DND5E.restTypes.short.recoverSpellSlotTypes.add('wuJen');
   CONFIG.DND5E.restTypes.long.recoverSpellSlotTypes.add('wuJen');
+  CONFIG.DND5E.restTypes.long.recoverSpellSlotTypes.add('altSorcerer');
   // CONFIG.DND5E.restTypes.long.recoverSpellSlotTypes.add('ac55eSpell');
   console.log(
     'Alternate Classes 5e | \
