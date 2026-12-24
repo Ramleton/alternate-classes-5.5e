@@ -48,6 +48,10 @@ type DAESpecialDuration =
 export interface EffectFlags {
   'alternate-classes-55e'?: {
     macros?: {
+      ['alternate-druid']: {
+        level: number;
+        [key: string]: unknown;
+      };
       heroicAnthem?: Set<string>;
       wildSorcery?: number;
       chivalricMark?: {
@@ -112,7 +116,7 @@ export interface EffectFlags {
     macroRepeat?: 'none' | string;
     showIcon?: boolean;
     specialDuration?: DAESpecialDuration[];
-    stackable?: 'noneName' | string;
+    stackable?: 'noneName' | 'noneNameOnly' | unknown;
     stacks?: number;
     [key: string]: unknown;
   };
