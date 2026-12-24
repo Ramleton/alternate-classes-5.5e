@@ -30,7 +30,7 @@ const handle: MidiMacroFunction = async ({
   workflow,
 }) => {
   const {
-    utils: { actorUtils, effectUtils, tokenUtils },
+    utils: { actorUtils, effectUtils, itemUtils, tokenUtils },
   } = chrisPremades;
   if (
     !effectUtils.getEffectByIdentifier(workflow.actor, 'ac55eTidalAuraEffect')
@@ -51,7 +51,15 @@ const handle: MidiMacroFunction = async ({
   const effectData = getDisadvantageEffectData(feat);
   for (const target of advSaveEnemies)
     await effectUtils.createEffect(target.actor!, effectData);
-  await runActivity(feat, 'save', nearbyEnemies);
+  const saveWorkflow = await runActivity(feat, 'save', nearbyEnemies);
+  if (
+    !saveWorkflow ||
+    !itemUtils.getItemByIdentifier(feat.actor!, 'ac55eMasterOfTheWaves')
+  )
+    return;
+  for (const target of saveWorkflow.failedSaves as Set<Token>) {
+    await tokenUtils.pushToken(token, target, 15);
+  }
 };
 
 const handleSaveDisadvantage: MidiMacroFunction = async ({

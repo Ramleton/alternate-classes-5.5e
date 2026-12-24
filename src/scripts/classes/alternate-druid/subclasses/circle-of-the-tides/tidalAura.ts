@@ -49,11 +49,12 @@ const macro: CPRMacro = {
   version: '1.0.0',
   rules: 'modern',
   midi: {
-    actor: [
+    item: [
       {
         pass: 'rollFinished',
         macro: handle,
         priority: 0,
+        activities: ['use'],
       },
     ],
   },
