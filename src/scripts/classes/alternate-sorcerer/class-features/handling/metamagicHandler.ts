@@ -24,7 +24,7 @@ type MetamagicArgs = MidiMacroFunctionArgs & { feature: Item<'feat'> };
 
 export type MetamagicPreCheck = (data: MetamagicArgs) => Promise<boolean>;
 
-export type MetamagicHandler = (data: MetamagicArgs) => Promise<void>;
+export type MetamagicHandler = (data: MetamagicArgs) => Promise<unknown>;
 
 export interface MetamagicData {
   pass: MetamagicMacroPass;
