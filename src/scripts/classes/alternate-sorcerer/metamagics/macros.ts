@@ -7,6 +7,7 @@ import './esotericSpell.js';
 import './extendedSpell.js';
 import './heightenedSpell.js';
 import './illusorySpell.js';
+import './imbuedSpell.js';
 
 const macros: CPRMacro[] = [];
 
