@@ -60,6 +60,26 @@ export class SpellSystemData extends foundry.abstract.DataModel<any, any> {
     value: number | null;
   };
 
+  duration: {
+    concentration: boolean;
+    scalar: boolean;
+    special: string | undefined;
+    units:
+      | 'instantaneous'
+      | 'special'
+      | 'turn'
+      | 'round'
+      | 'minute'
+      | 'hour'
+      | 'day'
+      | 'month'
+      | 'year'
+      | 'disp'
+      | 'dstr'
+      | 'perm';
+    value: number;
+  };
+
   advancementRootItem?: Item;
 
   [key: string]: unknown;
