@@ -22,14 +22,18 @@ type MetamagicMacroPass =
 
 type MetamagicArgs = MidiMacroFunctionArgs & { feature: Item<'feat'> };
 
+export type MetamagicPreCheck = (data: MetamagicArgs) => Promise<boolean>;
+
+export type MetamagicHandler = (data: MetamagicArgs) => Promise<void>;
+
 export interface MetamagicData {
   pass: MetamagicMacroPass;
   cprIdentifier: string;
   name?: string;
   exclusive: boolean;
   cost: number | ((data: MetamagicArgs) => number);
-  preCheck: (data: MetamagicArgs) => Promise<boolean>;
-  handle: (data: MetamagicArgs) => Promise<void>;
+  preCheck: MetamagicPreCheck;
+  handle: MetamagicHandler;
 }
 
 type MetamagicHandlerFactory = (args: {
