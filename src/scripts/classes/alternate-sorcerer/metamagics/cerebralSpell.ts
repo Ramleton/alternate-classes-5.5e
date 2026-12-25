@@ -24,9 +24,9 @@ const handle: MetamagicHandler = async ({ workflow }) => {
 
 addMetamagicHandler({
   pass: 'preambleComplete',
-  cprIdentifier: 'ac55eMetamagicSpell',
+  cprIdentifier: 'ac55eCerebralSpell',
   exclusive: true,
   preCheck,
   handle,
-  cost: 1,
+  cost: 3,
 });
