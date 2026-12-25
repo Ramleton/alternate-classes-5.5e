@@ -5,6 +5,7 @@ import './distantSpell.js';
 import './empoweredSpell.js';
 import './esotericSpell.js';
 import './extendedSpell.js';
+import './heightenedSpell.js';
 
 const macros: CPRMacro[] = [];
 
