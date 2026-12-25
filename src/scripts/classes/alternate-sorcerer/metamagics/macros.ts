@@ -3,6 +3,7 @@ import './carefulSpell.js';
 import './cerebralSpell.js';
 import './distantSpell.js';
 import './empoweredSpell.js';
+import './esotericSpell.js';
 
 const macros: CPRMacro[] = [];
 
