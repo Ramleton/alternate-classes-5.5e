@@ -8,6 +8,7 @@ import './extendedSpell.js';
 import './heightenedSpell.js';
 import './illusorySpell.js';
 import './imbuedSpell.js';
+import './kineticSpell.js';
 
 const macros: CPRMacro[] = [];
 
