@@ -52,6 +52,14 @@ export class SpellSystemData extends foundry.abstract.DataModel<any, any> {
     subtype: string;
   };
 
+  range: {
+    labels: { range: 'Touch' | unknown };
+    scalar: boolean;
+    special: string;
+    units: 'touch' | 'feet' | unknown;
+    value: number | null;
+  };
+
   advancementRootItem?: Item;
 
   [key: string]: unknown;

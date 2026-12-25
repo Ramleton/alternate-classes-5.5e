@@ -76,7 +76,7 @@
       "",
       "addMetamagicHandler({",
       "  pass: 'preambleComplete',",
-      "  cprIdentifier: 'ac55eCarefulSpell',",
+      "  cprIdentifier: 'ac55e${1:${TM_FILENAME_BASE/(.*)/${1:/capitalize}/}}',",
       "  exclusive: true,",
       "  preCheck,",
       "  handle,",
