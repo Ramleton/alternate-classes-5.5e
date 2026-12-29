@@ -11,6 +11,7 @@ import './imbuedSpell.js';
 import './kineticSpell.js';
 import './piercingSpell.js';
 import './prismaticSpell.js';
+import './quickenedSpell.js';
 
 const macros: CPRMacro[] = [];
 
