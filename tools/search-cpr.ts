@@ -8,6 +8,8 @@ const DEFAULT_BRANCH = 'v13';
 const MACROS_PREFIX = 'scripts/macros/';
 const ALLOWED_EXTENSIONS = new Set(['.js', '.ts', '.mjs', '.cjs', '.json']);
 const FETCH_CONCURRENCY = 20;
+const MAX_RESULTS = 10;
+const MAX_SNIPPETS_PER_FILE = 3;
 
 interface CachedBranch {
   commitSha: string;
@@ -102,10 +104,17 @@ const server = new McpServer({
 
 server.tool(
   'search-cpr',
-  'Recursively searches chris-premades scripts/macros on GitHub ' +
-    '(case-insensitive) for a text query and returns matching file paths.',
+  'Searches chris-premades scripts/macros on GitHub (case-insensitive). ' +
+    'Accepts one or more space-separated terms or keywords (e.g. "reroll attack dialog"). ' +
+    'Returns the top matching file paths ranked by how many terms match, ' +
+    'along with short matching line snippets.',
   {
-    query: z.string().min(1).describe('Case-insensitive text to search for'),
+    query: z
+      .string()
+      .min(1)
+      .describe(
+        'Short space-separated keywords to match (e.g. "reroll attack" or "workflowUtils dialog").',
+      ),
     branch: z
       .string()
       .default(DEFAULT_BRANCH)
@@ -127,34 +136,73 @@ server.tool(
       };
     }
 
-    const needle = query.toLowerCase();
-    const matches: string[] = [];
+    const terms = query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((t) => t.length > 0);
+
+    const ranked: {
+      path: string;
+      score: number;
+      snippets: string[];
+    }[] = [];
 
     for (const [path, content] of files.entries()) {
-      if (
-        path.toLowerCase().includes(needle) ||
-        content.toLowerCase().includes(needle)
-      ) {
-        matches.push(path);
+      const lowerPath = path.toLowerCase();
+      const lowerContent = content.toLowerCase();
+
+      let score = 0;
+      for (const term of terms) {
+        if (lowerPath.includes(term)) score += 3; // Weight filename matches higher
+        if (lowerContent.includes(term)) score += 1;
       }
+
+      if (score === 0) continue;
+
+      // Extract a few short matching lines so the model sees context immediately
+      const lines = content.split(/\r?\n/);
+      const snippets: string[] = [];
+      for (
+        let i = 0;
+        i < lines.length && snippets.length < MAX_SNIPPETS_PER_FILE;
+        i++
+      ) {
+        const lowerLine = lines[i].toLowerCase();
+        if (terms.some((t) => lowerLine.includes(t))) {
+          const trimmed = lines[i].trim().slice(0, 120);
+          snippets.push(`  L${i + 1}: ${trimmed}`);
+        }
+      }
+
+      ranked.push({ path, score, snippets });
     }
 
-    if (matches.length === 0) {
+    ranked.sort((a, b) => b.score - a.score);
+    const top = ranked.slice(0, MAX_RESULTS);
+
+    if (top.length === 0) {
       return {
         content: [
           {
             type: 'text',
-            text: `No matching files found for "${query}" on branch "${branch}".`,
+            text: `No matching files found for "${query}" on branch "${branch}". Try fewer or different keywords.`,
           },
         ],
       };
     }
 
+    const formatted = top
+      .map(
+        (item) =>
+          `${item.path} (score: ${item.score})\n${item.snippets.join('\n')}`,
+      )
+      .join('\n\n');
+
     return {
       content: [
         {
           type: 'text',
-          text: matches.join('\n'),
+          text: `Top ${top.length} of ${ranked.length} matches:\n\n${formatted}`,
         },
       ],
     };
