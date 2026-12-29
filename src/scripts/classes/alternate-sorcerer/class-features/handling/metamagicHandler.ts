@@ -195,7 +195,8 @@ const handlerFactory: MetamagicHandlerFactory = ({ pass, priority = 0 }) => {
       if (!selected.includes(handler.cprIdentifier)) continue;
       if (!isAvailable(handler)) continue;
       try {
-        await handler.handle({ ...data, feature });
+        const applied = await handler.handle({ ...data, feature });
+        if (applied === false) continue;
         totalCost += cost;
         if (handler.exclusive) {
           state.exclusiveMetamagicUsed = true;

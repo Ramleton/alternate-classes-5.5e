@@ -15,6 +15,7 @@ import './quickenedSpell.js';
 import './resoluteSpell.js';
 import './seekingSpell.js';
 import './subtleSpell.js';
+import './twinnedSpell.js';
 
 const macros: CPRMacro[] = [];
 
