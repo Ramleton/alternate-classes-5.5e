@@ -14,6 +14,7 @@ import './prismaticSpell.js';
 import './quickenedSpell.js';
 import './resoluteSpell.js';
 import './seekingSpell.js';
+import './subtleSpell.js';
 
 const macros: CPRMacro[] = [];
 
