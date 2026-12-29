@@ -10,6 +10,7 @@ import './illusorySpell.js';
 import './imbuedSpell.js';
 import './kineticSpell.js';
 import './piercingSpell.js';
+import './prismaticSpell.js';
 
 const macros: CPRMacro[] = [];
 
