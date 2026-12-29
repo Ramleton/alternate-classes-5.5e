@@ -13,6 +13,7 @@ import './piercingSpell.js';
 import './prismaticSpell.js';
 import './quickenedSpell.js';
 import './resoluteSpell.js';
+import './seekingSpell.js';
 
 const macros: CPRMacro[] = [];
 
