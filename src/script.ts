@@ -248,6 +248,11 @@ Hooks.once('init', () => {
     formula: '@attributes.ac.armor + max(2, @abilities.cha.mod)',
   };
 
+  CONFIG.DND5E.armorClasses.ac55eDraconicResilience = {
+    label: '(AC55e) Draconic Resilience',
+    formula: '10 + @abilities.cha.mod + @abilities.dex.mod',
+  };
+
   if (!game.modules) return;
   /**
    * API for Alternate Classes 5e
