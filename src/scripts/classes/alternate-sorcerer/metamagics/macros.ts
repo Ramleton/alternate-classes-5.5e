@@ -17,7 +17,8 @@ import './seekingSpell.js';
 import './subtleSpell.js';
 import './twinnedSpell.js';
 import unerringSpell from './unerringSpell.js';
+import unstableSpell from './unstableSpell.js';
 
-const macros: CPRMacro[] = [unerringSpell];
+const macros: CPRMacro[] = [unerringSpell, unstableSpell];
 
 export default macros;
