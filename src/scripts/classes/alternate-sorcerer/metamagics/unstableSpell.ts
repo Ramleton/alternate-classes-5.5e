@@ -36,7 +36,7 @@ const handle: MetamagicHandler = async ({ workflow, feature }) => {
 
   if (roll.total === 1) {
     workflow.aborted = true;
-    genericUtils.notify('Unstable Spell: the spell fails!', 'warn');
+    genericUtils.notify('Unstable Spell: The spell failed!', 'warn');
     return true;
   }
 
