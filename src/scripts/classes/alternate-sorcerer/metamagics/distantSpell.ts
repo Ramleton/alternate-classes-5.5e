@@ -21,7 +21,7 @@ const handle: MetamagicHandler = async ({ workflow }) => {
 };
 
 addMetamagicHandler({
-  pass: 'preTargeting',
+  pass: 'preambleComplete',
   cprIdentifier: 'ac55eDistantSpell',
   exclusive: true,
   preCheck,
