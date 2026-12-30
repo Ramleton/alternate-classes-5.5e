@@ -12,6 +12,7 @@ import {
 const UNLIMITED_METAMAGIC_LEVEL = 20;
 
 type MetamagicMacroPass =
+  | 'preItemRoll'
   | 'preambleComplete'
   | 'postAttackRoll'
   | 'attackRollComplete'

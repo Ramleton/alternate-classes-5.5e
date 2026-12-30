@@ -13,7 +13,7 @@ const preCheck: MetamagicPreCheck = async ({ workflow }) => {
 
 const handle: MetamagicHandler = async ({ workflow }) => {
   if ((workflow.item as Item<'spell'>).system.range.units === 'touch') {
-    (workflow.item as Item<'spell'>).system.range.units = 'feet';
+    (workflow.item as Item<'spell'>).system.range.units = 'ft';
     return ((workflow.item as Item<'spell'>).system.range.value = 30);
   }
   return ((workflow.item as Item<'spell'>).system.range.value =
@@ -21,7 +21,7 @@ const handle: MetamagicHandler = async ({ workflow }) => {
 };
 
 addMetamagicHandler({
-  pass: 'preambleComplete',
+  pass: 'preItemRoll',
   cprIdentifier: 'ac55eDistantSpell',
   exclusive: true,
   preCheck,
