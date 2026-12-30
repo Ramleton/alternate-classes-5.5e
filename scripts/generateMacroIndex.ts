@@ -14,6 +14,7 @@ const UTILS_FILENAME = 'utils.ts';
 const UTILS_DIRNAME = 'utils';
 const CLASS_FEATURES_DIR = 'class-features';
 const ELDRITCH_INVOCATIONS_DIR = 'eldritch-invocations';
+const METAMAGIC_DIR = 'metamagics';
 const CHORDS_OF_POWER_DIR = 'chords-of-power';
 const MYSTIC_TECHNIQUES_DIR = 'mystic-techniques';
 const SUBCLASSES_DIR = 'subclasses';
@@ -24,11 +25,17 @@ const HANDLERS_FILENAME = 'handlers.ts';
 
 const IGNORED_FILES = [UTILS_FILENAME, HANDLERS_FILENAME];
 
+// Side-effect modules call one of these instead of exporting a macro
+const HANDLER_REGISTRARS = ['addEldritchBlastHandler', 'addMetamagicHandler'];
+
+const DEFAULT_EXPORT_PATTERN = /^export\s+default\b/m;
+
 // Feature subdirectories directly beneath a class folder
 const FEATURE_DIRS = [
   CLASS_FEATURES_DIR,
   MYSTIC_TECHNIQUES_DIR,
   ELDRITCH_INVOCATIONS_DIR,
+  METAMAGIC_DIR,
   CHORDS_OF_POWER_DIR,
 ];
 
@@ -71,13 +78,17 @@ function generateMacrosIndex(
     const filePath = join(folderPath, file);
     const content = readFileSync(filePath, 'utf-8');
 
-    if (
-      content.includes('addEldritchBlastHandler') ||
-      content.includes('EldritchBlastHandlerFactory')
+    if (DEFAULT_EXPORT_PATTERN.test(content)) {
+      // A default import also runs any handler registration in the file
+      macroFiles.push(file);
+    } else if (
+      HANDLER_REGISTRARS.some((name) => content.includes(`${name}(`))
     ) {
       handlerFiles.push(file);
     } else {
-      macroFiles.push(file);
+      console.warn(
+        `   !! Skipped ${filePath}: no default export or handler registration`,
+      );
     }
   }
 
