@@ -1,4 +1,3 @@
-import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
 import {
   addMetamagicHandler,
   MetamagicHandler,
@@ -67,14 +66,6 @@ const handle: MetamagicHandler = async ({ workflow, feature }) => {
   return true;
 };
 
-const restoreSave: MidiMacroFunction = async ({ workflow }) => {
-  const original = workflow['alternate-classes-55e']?.unstableOriginal;
-  if (!original) return;
-  const abilities = workflow.activity.save.ability;
-  abilities.clear();
-  original.forEach((key: string) => abilities.add(key));
-};
-
 addMetamagicHandler({
   pass: 'preambleComplete',
   cprIdentifier: 'ac55eUnstableSpell',
@@ -83,16 +74,3 @@ addMetamagicHandler({
   preCheck,
   handle,
 });
-
-const macro: CPRMacro = {
-  identifier: 'ac55eUnstableSpell',
-  name: 'Metamagic: Unstable Spell',
-  source: 'Alternate Classes 5.5e',
-  version: '1.0.0',
-  rules: 'modern',
-  midi: {
-    actor: [{ pass: 'rollFinished', macro: restoreSave, priority: 50 }],
-  },
-};
-
-export default macro;
