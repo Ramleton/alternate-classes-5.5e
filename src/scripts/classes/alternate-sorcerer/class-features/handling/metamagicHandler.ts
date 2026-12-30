@@ -166,10 +166,6 @@ const handlerFactory: MetamagicHandlerFactory = ({ pass, priority = 0 }) => {
         const passed = feature
           ? await handler.preCheck({ ...data, feature })
           : false;
-        console.log('[MM]', handler.cprIdentifier, {
-          hasItem: !!feature,
-          passed,
-        });
         if (!feature || !passed) continue;
         const baseCost =
           typeof handler.cost === 'function'

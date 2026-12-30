@@ -9,6 +9,7 @@ const macro: CPRMacro = {
   rules: 'modern',
   midi: {
     actor: [
+      handlerFactory({ pass: 'preItemRoll', priority: 10 }),
       handlerFactory({ pass: 'preambleComplete', priority: 10 }),
       handlerFactory({ pass: 'postAttackRoll', priority: 10 }),
       handlerFactory({ pass: 'attackRollComplete', priority: 10 }),

@@ -13,7 +13,13 @@ const preCheck: MetamagicPreCheck = async ({ workflow }) => {
 
 const handle: MetamagicHandler = async ({ workflow, feature }) => {
   const {
-    utils: { dialogUtils, genericUtils, socketUtils, tokenUtils },
+    utils: {
+      dialogUtils,
+      genericUtils,
+      socketUtils,
+      tokenUtils,
+      workflowUtils,
+    },
   } = chrisPremades;
   const { units, value } = workflow.activity.range;
   const range = units === 'touch' ? 5 : Number(value);
@@ -29,25 +35,36 @@ const handle: MetamagicHandler = async ({ workflow, feature }) => {
     return false;
   }
 
+  const userId = socketUtils.firstOwner(feature.actor!, true);
+
   const result = await dialogUtils.selectTargetDialog(
     feature.name,
     'Choose a second target for the spell',
     candidates,
     {
       skipDeadAndUnconscious: false,
-      userId: socketUtils.firstOwner(feature.actor!, true),
+      userId,
     },
   );
-  const second = (Array.isArray(result) ? result[0] : result) as
-    Token | undefined;
-  if (!second) return false;
+  if (!result[0]) return false;
 
-  workflow.targets.add(second);
+  await workflowUtils.syntheticActivityRoll(workflow.activity, [result[0]], {
+    userId,
+    consumeResources: false,
+    spellSlot: false,
+    consumeUsage: false,
+    atLevel: workflow.castData!.castLevel,
+    config: {
+      'alternate-classes-55e': {
+        exclusiveMetamagicUsed: true,
+      },
+    },
+  });
   return true;
 };
 
 addMetamagicHandler({
-  pass: 'preambleComplete',
+  pass: 'preItemRoll',
   cprIdentifier: 'ac55eTwinnedSpell',
   exclusive: true,
   preCheck,
