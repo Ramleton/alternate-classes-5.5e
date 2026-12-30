@@ -12,8 +12,6 @@ import {
 const UNLIMITED_METAMAGIC_LEVEL = 20;
 
 type MetamagicMacroPass =
-  | 'preTargeting'
-  | 'preItemRoll'
   | 'preambleComplete'
   | 'postAttackRoll'
   | 'attackRollComplete'
@@ -159,18 +157,28 @@ const handlerFactory: MetamagicHandlerFactory = ({ pass, priority = 0 }) => {
     const usable: Candidate[] = [];
     for (const handler of metamagicHandlers) {
       if (handler.pass !== pass || !isAvailable(handler)) continue;
-      const feature = itemUtils.getItemByIdentifier(
-        actor,
-        handler.cprIdentifier,
-      ) as Item<'feat'> | undefined;
-      if (!feature) continue;
-      if (!(await handler.preCheck({ ...data, feature }))) continue;
-      const baseCost =
-        typeof handler.cost === 'function'
-          ? handler.cost({ ...data, feature })
-          : handler.cost;
-      const cost = isMaxLevel ? Math.max(0, baseCost - 1) : baseCost;
-      usable.push({ handler, feature, cost });
+      try {
+        const feature = itemUtils.getItemByIdentifier(
+          actor,
+          handler.cprIdentifier,
+        ) as Item<'feat'> | undefined;
+        const passed = feature
+          ? await handler.preCheck({ ...data, feature })
+          : false;
+        console.log('[MM]', handler.cprIdentifier, {
+          hasItem: !!feature,
+          passed,
+        });
+        if (!feature || !passed) continue;
+        const baseCost =
+          typeof handler.cost === 'function'
+            ? handler.cost({ ...data, feature })
+            : handler.cost;
+        const cost = isMaxLevel ? Math.max(0, baseCost - 1) : baseCost;
+        usable.push({ handler, feature, cost });
+      } catch (err) {
+        console.error(`[MM] ${handler.cprIdentifier} check failed:`, err);
+      }
     }
 
     // Points the spell itself still needs and hasn't paid yet

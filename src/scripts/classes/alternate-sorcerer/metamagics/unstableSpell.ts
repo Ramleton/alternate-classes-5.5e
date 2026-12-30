@@ -26,12 +26,15 @@ const handle: MetamagicHandler = async ({ workflow, feature }) => {
   } = chrisPremades;
   const actor = feature.actor!;
 
-  const roll = await rollUtils.rollDice('1d12', {
+  const { roll, message } = await rollUtils.rollDice('1d12', {
     entity: actor,
     chatMessage: true,
     flavor: 'Unstable Spell Result',
     mode: 'publicroll',
   });
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  await (game as any).dice3d?.waitFor3DAnimationByMessageID(message!.id);
 
   if (roll.total === 1) {
     workflow.aborted = true;
