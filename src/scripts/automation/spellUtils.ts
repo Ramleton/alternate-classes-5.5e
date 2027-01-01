@@ -23,6 +23,13 @@ interface SpellLevelData<L extends SpellLevel, T extends SpellType> {
   value: number;
 }
 
+export interface SlotPool {
+  key: string;
+  level: SpellLevel;
+  value: number;
+  max: number;
+}
+
 export type DynamicSpells = {
   [
     K in CombinedKeys
@@ -65,6 +72,32 @@ export const getSpellData = (actor: Actor5e): SpellData => {
   };
 };
 
+export const getAvailableSlots = (actor: Actor5e, minLevel = 1): SlotPool[] =>
+  Object.entries(
+    actor.system.spells as unknown as Record<
+      string,
+      { value?: number; max?: number; level?: number }
+    >,
+  )
+    .map(([key, slot]) => ({
+      key,
+      // Pact pools carry their own level. For spellN the key has it too.
+      level: (slot.level ?? Number(key.replace('spell', ''))) as SpellLevel,
+      value: slot.value ?? 0,
+      max: slot.max ?? 0,
+    }))
+    .filter((pool) => pool.value > 0 && pool.level >= minLevel)
+    .sort((a, b) => a.level - b.level);
+
+export const spendSlot = async (actor: Actor5e, pool: SlotPool) => {
+  const {
+    utils: { genericUtils },
+  } = chrisPremades;
+  await genericUtils.update(actor, {
+    [`system.spells.${pool.key}.value`]: pool.value - 1,
+  });
+};
+
 export const isSpellObject = (
   item: unknown,
 ): item is DynamicSpells[CombinedKeys] => {
@@ -91,74 +124,43 @@ export const spendSpellSlot = async (
 export const spendLowestLevelSpellSlot = async (
   actor: Actor5e,
 ): Promise<SpellLevel | null> => {
-  const spellData = getSpellData(actor);
-
-  if (!spellData.hasSpellSlots) {
-    return null;
-  }
-
-  const levels: SpellLevel[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-
-  for (const level of levels) {
-    const key: CombinedKeys = `ac55eSpell${level}`;
-    const slotData = spellData[key];
-
-    if (slotData && slotData.value > 0) {
-      await spendSpellSlot(actor, 'ac55eSpell', level);
-      return level;
-    }
-  }
-
-  // Fallback in case state didn't match hasSpellSlots
-  return null;
+  const [lowest] = getAvailableSlots(actor);
+  if (!lowest) return null;
+  await spendSlot(actor, lowest);
+  return lowest.level;
 };
 
 export const promptSpellSlotChoice = async (
   actor: Actor5e,
   title?: string,
   content?: string,
+  minLevel = 1,
 ): Promise<SpellLevel | null> => {
   const {
     utils: { dialogUtils, socketUtils },
   } = chrisPremades;
+  const pools = getAvailableSlots(actor, minLevel);
+  if (!pools.length) return null;
 
-  const spellData = getSpellData(actor);
-
-  if (!spellData.hasSpellSlots) return null;
-
-  const levels: SpellLevel[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-
-  const availableLevels = levels.filter((level) => {
-    const slotData = spellData[`ac55eSpell${level}` as CombinedKeys];
-    return slotData && slotData.value > 0;
+  const buttons: [string, string][] = pools.map((pool) => {
+    const name = pool.key.startsWith('spell')
+      ? game.i18n!.localize(`DND5E.SpellLevel${pool.level}`)
+      : `Pact Magic, level ${pool.level}`;
+    return [`${name} (${pool.value}/${pool.max})`, pool.key];
   });
+  buttons.push(['Cancel', 'cancel']);
 
-  if (availableLevels.length === 0) return null;
-
-  const buttons = [
-    ...availableLevels.map((level) => {
-      const slotData = spellData[`ac55eSpell${level}` as CombinedKeys];
-      return [
-        slotData.label + ` (${slotData.value}/${slotData.max})`,
-        '' + level,
-      ];
-    }),
-    ['Cancel', 'cancel'],
-  ] as [string, string][];
-
-  const chosenLevelRaw = await dialogUtils.buttonDialog(
+  const chosen = await dialogUtils.buttonDialog(
     title ?? 'Spend Spell Slot',
-    content ?? 'Choose a spell slot level to spend:',
+    content ?? 'Choose a spell slot to spend:',
     buttons,
     { userId: socketUtils.firstOwner(actor, true) },
   );
+  const pool = pools.find((p) => p.key === chosen);
+  if (!pool) return null;
 
-  if (!chosenLevelRaw || chosenLevelRaw === 'cancel') return null;
-
-  const chosenLevel = Number(chosenLevelRaw) as SpellLevel;
-
-  await spendSpellSlot(actor, 'ac55eSpell', chosenLevel);
-  return chosenLevel;
+  await spendSlot(actor, pool);
+  return pool.level;
 };
 
 export const getSlotStates = (actor: Actor5e): SlotState[] => {

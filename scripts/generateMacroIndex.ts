@@ -21,6 +21,7 @@ const SUBCLASSES_DIR = 'subclasses';
 const EXPLOIT_HANDLING_DIR = 'handling';
 const FACTORY_DIR = 'factories';
 const DEGREE_DIR_SUFFIX = '-degree';
+const SPELL_LEVEL_SUFFIX = '-level';
 const HANDLERS_FILENAME = 'handlers.ts';
 
 const IGNORED_FILES = [UTILS_FILENAME, HANDLERS_FILENAME];
@@ -403,6 +404,63 @@ export default macros;
   return registeredDegrees;
 }
 
+function processSpellsFolder(
+  spellsPath: string,
+  spellsIndexFile: string,
+): string[] {
+  const registeredSpells: string[] = [];
+  if (!isDirectory(spellsPath)) return registeredSpells;
+
+  const spellLevelDirs = readdirSync(spellsPath).filter(
+    (f) =>
+      f !== MACROS_FILENAME &&
+      f !== UTILS_DIRNAME &&
+      isDirectory(join(spellsPath, f)) &&
+      f.endsWith(SPELL_LEVEL_SUFFIX),
+  );
+
+  for (const spellDir of spellLevelDirs) {
+    const spellFullPath = join(spellsPath, spellDir);
+    const spellMacros = generateMacrosIndex(
+      spellFullPath,
+      MACROS_FILENAME,
+      `spells/${spellDir}`,
+    );
+
+    if (
+      spellMacros.length > 0 ||
+      readdirSync(spellFullPath).includes(MACROS_FILENAME)
+    ) {
+      registeredSpells.push(spellDir);
+    }
+  }
+
+  if (registeredSpells.length > 0) {
+    const spellsImport = registeredSpells
+      .map((d) => `import ${toCamelCase(d)} from './${d}/macros.js';`)
+      .join('\n');
+    const spellsSpreads = registeredSpells
+      .map((d) => `...${toCamelCase(d)}`)
+      .join(',\n  ');
+
+    const spellsContent = `import CPRMacro from 'chris-premades/macro.js';
+${spellsImport}
+
+const macros: CPRMacro[] = [
+  ${spellsSpreads},
+];
+
+export default macros;
+`;
+    writeFileSync(spellsIndexFile, spellsContent);
+    console.log(`Generated macros.ts for spells.`);
+  } else {
+    writeFileSync(spellsIndexFile, `export default [];\n`);
+  }
+
+  return registeredSpells;
+}
+
 /**
  * Compiles the root entrypoint macro file src/scripts/macros.ts
  */
@@ -410,6 +468,7 @@ function generateRootIndex(
   rootIndexFile: string,
   hasClasses: boolean,
   hasExploits: boolean,
+  hasSpells: boolean,
 ): void {
   const rootImports: string[] = [];
   const rootSpreads: string[] = [];
@@ -423,6 +482,11 @@ function generateRootIndex(
     rootSpreads.push('...exploits');
   }
 
+  if (hasSpells) {
+    rootImports.push(`import spells from './spells/macros.js';`);
+    rootSpreads.push('...spells');
+  }
+
   const rootContent = `import CPRMacro from 'chris-premades/macro.js';
 ${rootImports.join('\n')}
 
@@ -434,7 +498,7 @@ export default macros;
 `;
   writeFileSync(rootIndexFile, rootContent);
   console.log(
-    `\nSuccessfully compiled all class layouts and degree exploit structural branches!`,
+    `\nSuccessfully compiled all class layouts, spells, and degree exploit structural branches!`,
   );
 }
 
@@ -445,12 +509,19 @@ async function buildFromRoot(): Promise<void> {
   const scriptsRoot = resolve('./src/scripts');
   const classesPath = join(scriptsRoot, 'classes');
   const exploitsPath = join(scriptsRoot, 'exploits');
+  const spellsPath = join(scriptsRoot, 'spells');
 
   const classesIndexFile = join(classesPath, MACROS_FILENAME);
   const exploitsIndexFile = join(exploitsPath, MACROS_FILENAME);
+  const spellsIndexFile = join(spellsPath, MACROS_FILENAME);
   const rootIndexFile = join(scriptsRoot, MACROS_FILENAME);
 
-  const filesToFormat = [rootIndexFile, classesIndexFile, exploitsIndexFile];
+  const filesToFormat = [
+    rootIndexFile,
+    classesIndexFile,
+    exploitsIndexFile,
+    spellsIndexFile,
+  ];
 
   const registeredClasses = processClassesFolder(
     classesPath,
@@ -461,11 +532,13 @@ async function buildFromRoot(): Promise<void> {
     exploitsPath,
     exploitsIndexFile,
   );
+  const registeredSpells = processSpellsFolder(spellsPath, spellsIndexFile);
 
   generateRootIndex(
     rootIndexFile,
     registeredClasses.length > 0,
     registeredDegrees.length > 0,
+    registeredSpells.length > 0,
   );
 
   await formatGeneratedFiles(filesToFormat);

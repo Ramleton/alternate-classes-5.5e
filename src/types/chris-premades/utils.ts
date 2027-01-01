@@ -845,7 +845,7 @@ export default interface Utils {
     gmID(): string;
     isTheGM(): boolean;
     hasPermission(entity: any, userId: string): boolean;
-    firstOwner(document: any, useId?: boolean): string | any;
+    firstOwner(document: Token | Actor5e, useId?: boolean): string | any;
     remoteRollItem(
       item: Item.Implementation,
       config: object,
@@ -1051,7 +1051,11 @@ export default interface Utils {
       token: Token,
       request: string,
       ability: string,
-      options?: any,
+      options?: {
+        target?: number;
+        advantage?: boolean;
+        disadvantage?: boolean;
+      },
     ): Promise<any>;
     getChangedDamageRoll(origRoll, newType): Promise<any>;
     rollDice(
