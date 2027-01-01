@@ -77,7 +77,7 @@ export default interface Utils {
     setBonusActionUsed(actor: Actor5e): Promise<void>;
     removeBonusActionUsed(actor: Actor5e, force?: boolean): Promise<void>;
     hasSpellSlots(actor: Actor5e, atLeast?: number): boolean;
-    getCastableSpells(actor: Actor5e): Item[];
+    getCastableSpells(actor: Actor5e): Item<'spell'>[];
     isShapeChanger(actor: Actor5e): boolean;
     doConcentrationCheck(actor: Actor5e, saveDC: number): Promise<void>;
     polymorph(

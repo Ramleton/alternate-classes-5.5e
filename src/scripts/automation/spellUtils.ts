@@ -130,6 +130,57 @@ export const spendLowestLevelSpellSlot = async (
   return lowest.level;
 };
 
+export const canCast = (item: Item) => {
+  if (item.type !== 'spell') return false;
+  const spell = item as Item<'spell'>;
+  const actor = item.actor;
+  if (!actor) return false;
+  const system = spell.system;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const linkedActivity = system.linkedActivity as any;
+  const effectiveMethod = linkedActivity ? 'innate' : (system.method as string);
+  if (effectiveMethod === 'spell' && system.level !== 0 && !system.prepared)
+    return false;
+  if (system.hasLimitedUses && !system.uses?.value) return false;
+  if (!['atwill', 'innate'].includes(effectiveMethod)) {
+    const maxSlot = Math.max(
+      ...Object.values(actor.system.spells)
+        .filter((i) => i.value)
+        .map((j) => j.level),
+      0,
+    );
+    if (maxSlot < system.level) return false;
+  }
+  if (!linkedActivity) return true;
+  const targets = linkedActivity.consumption?.targets ?? [];
+  for (const target of targets) {
+    if (target.type === 'itemUses') {
+      let targetItem;
+      if (!target.target || !target.target.length) {
+        targetItem = linkedActivity.item;
+      } else {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        targetItem = (actor.items as any).get(target.target);
+      }
+      if (
+        Number(targetItem?.system.uses.value ?? 0) < Number(target.value ?? 0)
+      )
+        return false;
+    } else if (target.type === 'activityUses') {
+      if (Number(linkedActivity.uses.value ?? 0) < Number(target.value ?? 0))
+        return false;
+    } else if (target.type === 'material') {
+      if (
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        Number((actor.items as any).get(target.target)?.system.quantity ?? 0) <
+        Number(target.value ?? 0)
+      )
+        return false;
+    }
+  }
+  return true;
+};
+
 export const promptSpellSlotChoice = async (
   actor: Actor5e,
   title?: string,

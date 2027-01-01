@@ -214,6 +214,7 @@ interface ActorData {
       override: undefined;
       type: string;
       value: number;
+      level: number;
       max: number;
     }
   >;

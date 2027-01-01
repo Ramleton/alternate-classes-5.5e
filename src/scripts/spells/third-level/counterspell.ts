@@ -1,12 +1,9 @@
-import {
-  getAvailableSlots,
-  promptSpellSlotChoice,
-} from 'automation/spellUtils.js';
+import { canCast } from 'automation/spellUtils.js';
 import CPRMacro, { MidiMacroFunction } from 'chris-premades/macro.js';
+import Activity from 'fvtt-types/Activity.js';
 
 const SPELL_CHECK_QUERY = 'alternate-classes-55e.spellCheck';
 const COUNTERSPELL_RANGE = 60;
-const MIN_SLOT_LEVEL = 3;
 
 type Ability = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
 
@@ -48,11 +45,20 @@ const handle: MidiMacroFunction = async ({
   if (workflow.token?.document?.disposition === token.document.disposition)
     return;
   const {
-    utils: { actorUtils, dialogUtils, genericUtils, socketUtils },
+    utils: {
+      actorUtils,
+      dialogUtils,
+      genericUtils,
+      socketUtils,
+      workflowUtils,
+    },
   } = chrisPremades;
   const spell = entity as Item<'spell'>;
+  if (!spell.system.prepared) return;
   if (actorUtils.hasUsedReaction(spell.actor!)) return;
-  if (!getAvailableSlots(spell.actor!, 3).length) return;
+  if (!canCast(spell)) return;
+  const activity = spell.system.activities!.contents[0] as Activity;
+  if (!activity) return;
   const userId = socketUtils.firstOwner(spell.actor!, true);
   const selection = await dialogUtils.confirm(
     'Counterspell',
@@ -60,15 +66,24 @@ const handle: MidiMacroFunction = async ({
     { userId },
   );
   if (!selection) return;
-
-  const level = await promptSpellSlotChoice(
-    spell.actor!,
-    'Counterspell',
-    `${workflow.actor.name} is casting ${workflow.item.name}! Choose a slot to Counterspell it.`,
-    MIN_SLOT_LEVEL,
-  );
-  if (!level) return;
   await actorUtils.setReactionUsed(token.actor!);
+
+  const counterspellWorkflow = await workflowUtils.syntheticItemDataRoll(
+    spell,
+    spell.actor!,
+    [workflow.token!],
+    {
+      config: {
+        consumeUsage: false,
+        consume: {
+          resources: true,
+          spellSlot: true,
+        },
+      },
+    },
+  );
+
+  if (counterspellWorkflow.aborted) return;
 
   const identifier = workflow.item.system.identifier;
   const advantage =
@@ -81,7 +96,7 @@ const handle: MidiMacroFunction = async ({
   const ours = await rollSpellCheck({
     actorUuid: spell.actor!.uuid!,
     ability: spell.system.abilityMod as Ability,
-    spellLevel: level,
+    spellLevel: counterspellWorkflow.castData?.castLevel,
     advantage,
   });
 
@@ -102,7 +117,10 @@ const handle: MidiMacroFunction = async ({
         e.name === `Concentrating: ${workflow.item.name}`,
     );
     if (concentration) await genericUtils.remove(concentration);
-    genericUtils.notify(`${workflow.item.name} was countered!`, 'info');
+    genericUtils.notify(
+      `${workflow.actor.name}'s ${workflow.item.name} was countered!`,
+      'info',
+    );
   } else {
     genericUtils.notify('Counterspell failed.', 'info');
   }

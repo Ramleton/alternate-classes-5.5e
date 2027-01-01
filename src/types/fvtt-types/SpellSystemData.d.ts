@@ -80,6 +80,8 @@ export class SpellSystemData extends foundry.abstract.DataModel<any, any> {
     value: number;
   };
 
+  level: number;
+
   advancementRootItem?: Item;
 
   [key: string]: unknown;

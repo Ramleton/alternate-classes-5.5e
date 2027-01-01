@@ -16,6 +16,7 @@ Important FoundryVTT automation modules used in scripting:
 ### v13
 
 - [Wiki](https://github.com/chrisk123999/chris-premades/wiki/v13-Info)
+- Local V13 Repo: `subrepos\chris-premades\`
 
 ### Utility Local Files
 
