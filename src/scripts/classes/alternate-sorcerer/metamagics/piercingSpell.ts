@@ -5,6 +5,7 @@ import {
   MetamagicHandler,
   MetamagicPreCheck,
 } from '../class-features/handling/metamagicHandler.js';
+import { isFlameSorcerySpell } from '../subclasses/flame-sorcery/utils.js';
 import { isOceanicSorcerySpell } from '../subclasses/oceanic-sorcery/utils.js';
 
 const OTHER_VALID_ACTIVITY_TYPES = new Set(['attack', 'save']);
@@ -81,9 +82,14 @@ const handle: MetamagicHandler = async ({ feature, workflow }) => {
 
 const calculateCost = ({ workflow }: { workflow: Workflow }) => {
   const actorItems = (workflow.actor! as Actor5e).items;
-  const hasCrushingTide = actorItems.find(
+  const hasWildFire = !!actorItems.find(
+    (i) => i.system.identifier === 'wild-fire',
+  );
+  const hasCrushingTide = !!actorItems.find(
     (i) => i.system.identifier === 'crushing-tide',
   );
+  if (hasWildFire && isFlameSorcerySpell(workflow.item as Item<'spell'>))
+    return 0;
   if (hasCrushingTide && isOceanicSorcerySpell(workflow.item as Item<'spell'>))
     return 0;
   return 1;
