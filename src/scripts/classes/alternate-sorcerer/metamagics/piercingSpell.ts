@@ -7,6 +7,7 @@ import {
 } from '../class-features/handling/metamagicHandler.js';
 import { isFlameSorcerySpell } from '../subclasses/flame-sorcery/utils.js';
 import { isOceanicSorcerySpell } from '../subclasses/oceanic-sorcery/utils.js';
+import { isStormSorcerySpell } from '../subclasses/storm-sorcery/utils.js';
 
 const OTHER_VALID_ACTIVITY_TYPES = new Set(['attack', 'save']);
 
@@ -88,9 +89,14 @@ const calculateCost = ({ workflow }: { workflow: Workflow }) => {
   const hasCrushingTide = !!actorItems.find(
     (i) => i.system.identifier === 'crushing-tide',
   );
+  const hasInnerTempest = !!actorItems.find(
+    (i) => i.system.identifier === 'inner-tempest',
+  );
   if (hasWildFire && isFlameSorcerySpell(workflow.item as Item<'spell'>))
     return 0;
   if (hasCrushingTide && isOceanicSorcerySpell(workflow.item as Item<'spell'>))
+    return 0;
+  if (hasInnerTempest && isStormSorcerySpell(workflow.item as Item<'spell'>))
     return 0;
   return 1;
 };
