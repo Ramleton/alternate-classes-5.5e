@@ -1,9 +1,11 @@
+import { Workflow } from '@midi-qol/types/module/Workflow.js';
 import { DamageType } from 'types/damage.js';
 import {
   addMetamagicHandler,
   MetamagicHandler,
   MetamagicPreCheck,
 } from '../class-features/handling/metamagicHandler.js';
+import { isOceanicSorcerySpell } from '../subclasses/oceanic-sorcery/utils.js';
 
 const OTHER_VALID_ACTIVITY_TYPES = new Set(['attack', 'save']);
 
@@ -77,11 +79,21 @@ const handle: MetamagicHandler = async ({ feature, workflow }) => {
   await workflowUtils.addEntityRemoval(workflow, effects);
 };
 
+const calculateCost = ({ workflow }: { workflow: Workflow }) => {
+  const actorItems = (workflow.actor! as Actor5e).items;
+  const hasCrushingTide = actorItems.find(
+    (i) => i.system.identifier === 'crushing-tide',
+  );
+  if (hasCrushingTide && isOceanicSorcerySpell(workflow.item as Item<'spell'>))
+    return 0;
+  return 1;
+};
+
 addMetamagicHandler({
   pass: 'preambleComplete',
   cprIdentifier: 'ac55ePiercingSpell',
   exclusive: true,
   preCheck,
   handle,
-  cost: 1,
+  cost: calculateCost,
 });
