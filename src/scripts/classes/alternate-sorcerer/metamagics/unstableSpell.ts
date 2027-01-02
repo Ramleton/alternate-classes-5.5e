@@ -1,3 +1,4 @@
+import { Workflow } from '@midi-qol/types/module/Workflow.js';
 import {
   addMetamagicHandler,
   MetamagicHandler,
@@ -69,11 +70,19 @@ const handle: MetamagicHandler = async ({ workflow, feature }) => {
   return true;
 };
 
+const calculateCost = ({ workflow }: { workflow: Workflow }) => {
+  const hasUnstableSorcery = !!(workflow.actor as Actor5e).items.find(
+    (i) => i.system.identifier === 'unstable-sorcery',
+  );
+  if (hasUnstableSorcery) return 1;
+  return 2;
+};
+
 addMetamagicHandler({
   pass: 'preambleComplete',
   cprIdentifier: 'ac55eUnstableSpell',
   exclusive: true,
-  cost: 2,
+  cost: calculateCost,
   preCheck,
   handle,
 });
