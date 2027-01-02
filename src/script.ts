@@ -253,6 +253,11 @@ Hooks.once('init', () => {
     formula: '10 + @abilities.cha.mod + @abilities.dex.mod',
   };
 
+  CONFIG.DND5E.armorClasses.ac55eEarthenForm = {
+    label: 'Earthen Form',
+    formula: '10 + @abilities.con.mod + @abilities.cha.mod',
+  };
+
   if (!game.modules) return;
   /**
    * API for Alternate Classes 5e
