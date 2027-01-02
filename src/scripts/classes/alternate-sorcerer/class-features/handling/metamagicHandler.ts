@@ -219,6 +219,7 @@ const handlerFactory: MetamagicHandlerFactory = ({ pass, priority = 0 }) => {
     }
 
     if (totalCost) await spendSorceryPoints(actor, totalCost);
+    data.workflow['alternate-classes-55e'].sorceryPointsSpent = totalCost;
   };
 
   return { pass, macro, priority };
